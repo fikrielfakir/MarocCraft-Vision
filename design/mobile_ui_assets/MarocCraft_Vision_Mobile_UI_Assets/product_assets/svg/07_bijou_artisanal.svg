@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+    <defs>
+      <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#EFE1CF"/><stop offset="1" stop-color="#DBC4A7"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#fffaf1" stop-opacity=".8"/><stop offset="1" stop-color="#fffaf1" stop-opacity="0"/></radialGradient>
+      <linearGradient id="porcelain" x1="0" x2="1"><stop stop-color="#d5f0ec"/><stop offset=".25" stop-color="#fffdf0"/><stop offset=".55" stop-color="#e9f1e4"/><stop offset="1" stop-color="#b1cbc6"/></linearGradient>
+      <linearGradient id="terracotta" x1="0" x2="1"><stop stop-color="#8b3d25"/><stop offset=".23" stop-color="#c97343"/><stop offset=".68" stop-color="#e6a36f"/><stop offset="1" stop-color="#a4492b"/></linearGradient>
+      <linearGradient id="leather" x1="0" x2="1"><stop stop-color="#753517"/><stop offset=".3" stop-color="#b46e38"/><stop offset=".66" stop-color="#d39a63"/><stop offset="1" stop-color="#744125"/></linearGradient>
+      <linearGradient id="brass" x1="0" x2="1"><stop stop-color="#775326"/><stop offset=".25" stop-color="#f3d58c"/><stop offset=".55" stop-color="#c69c53"/><stop offset="1" stop-color="#80531d"/></linearGradient>
+      <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+      <clipPath id="plateclip"><circle cx="512" cy="514" r="258"/></clipPath>
+    </defs>
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <circle cx="370" cy="320" r="430" fill="url(#glow)"/>
+    <path d="M0 760 C250 710 390 740 630 738 C810 735 920 735 1024 720 V1024 H0Z" fill="#fff7eb" opacity=".28"/>
+    <ellipse cx="510" cy="835" rx="340" ry="60" fill="#4d3629" opacity=".16" filter="url(#shadow)"/>
+    <path d="M288 260 Q298 770 512 776 Q729 771 738 260" fill="none" stroke="url(#brass)" stroke-width="38"/>
+ <path d="M330 276 Q354 680 512 706 Q674 676 694 276" fill="none" stroke="#FFF1BD" stroke-width="10"/>
+ <circle cx="512" cy="750" r="96" fill="url(#brass)" stroke="#8B632A" stroke-width="14"/>
+ <polygon points="{star(512,751,74,34,10)}" fill="#315E68" stroke="#F1D897" stroke-width="11"/>
+ <circle cx="512" cy="750" r="26" fill="#C98D63" stroke="#F7D8A2" stroke-width="7"/>
+ <circle cx="304.3259473478503" cy="407.29485755808406" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="719.6740526521497" cy="407.29485755808406" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="301.69826584223176" cy="484.3054289849303" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="722.3017341577682" cy="484.3054289849303" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="344.9136182867512" cy="553.8378645232232" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="679.0863817132488" cy="553.8378645232232" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="424.5516217387029" cy="600.7350005110292" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="599.4483782612971" cy="600.7350005110292" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="523.2522305922329" cy="614.7738732345047" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/><circle cx="500.74776940776707" cy="614.7738732345047" r="20" fill="#EED8A4" stroke="#835D30" stroke-width="6"/></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="MarocCraft Vision Bijoux_Artisanaux"><defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3B46F"/><stop offset=".45" stop-color="#CA7138"/><stop offset="1" stop-color="#943E24"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFE5A2"/><stop offset=".45" stop-color="#D6A042"/><stop offset="1" stop-color="#AD7132"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1F7D67"/><stop offset=".5" stop-color="#075442"/><stop offset="1" stop-color="#063B34"/></linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DE9757"/><stop offset=".52" stop-color="#B76030"/><stop offset="1" stop-color="#8A3A24"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF9EB"/><stop offset="1" stop-color="#F0DAB7"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#FFF2A2"/><stop offset=".6" stop-color="#EAB257"/><stop offset="1" stop-color="#9C5F33"/></linearGradient>
+    <filter id="ds" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="15"/></filter>
+    </defs><ellipse cx="512" cy="885" rx="317" ry="25" opacity=".13" filter="url(#ds)"/><path d="M326 262 C326 182 376 182 376 262" fill="none" stroke="url(#gold)" stroke-width="21" stroke-linecap="round"/>
+    <circle cx="351" cy="295" r="34" fill="url(#gold)" stroke="#8E5A2C" stroke-width="8"/>
+    <path d="M351 337 C455 410 481 572 351 752 C221 572 247 410 351 337Z" fill="url(#gold)" stroke="#9A612F" stroke-width="12"/>
+    <path d="M351 393 C421 461 433 582 351 699 C269 582 281 461 351 393Z" fill="url(#green)" stroke="#F9DF9D" stroke-width="14"/>
+    <path d="M351 435 C386 483 397 557 351 637 C305 557 316 483 351 435Z" fill="#2AA58C" opacity=".63"/>
+    <circle cx="351" cy="537" r="18" fill="#FBE6AF"/>
+    <circle cx="257" cy="531" r="16" fill="#C98C3F"/><circle cx="445" cy="531" r="16" fill="#C98C3F"/>
+    <path d="M273 652 q78 80 156 0" fill="none" stroke="#F1D49B" stroke-width="10"/>
+    <circle cx="351" cy="785" r="22" fill="url(#gold)"/>
+    <path d="M648 262 C648 182 698 182 698 262" fill="none" stroke="url(#gold)" stroke-width="21" stroke-linecap="round"/>
+    <circle cx="673" cy="295" r="34" fill="url(#gold)" stroke="#8E5A2C" stroke-width="8"/>
+    <path d="M673 337 C777 410 803 572 673 752 C543 572 569 410 673 337Z" fill="url(#gold)" stroke="#9A612F" stroke-width="12"/>
+    <path d="M673 393 C743 461 755 582 673 699 C591 582 603 461 673 393Z" fill="url(#green)" stroke="#F9DF9D" stroke-width="14"/>
+    <path d="M673 435 C708 483 719 557 673 637 C627 557 638 483 673 435Z" fill="#2AA58C" opacity=".63"/>
+    <circle cx="673" cy="537" r="18" fill="#FBE6AF"/>
+    <circle cx="579" cy="531" r="16" fill="#C98C3F"/><circle cx="767" cy="531" r="16" fill="#C98C3F"/>
+    <path d="M595 652 q78 80 156 0" fill="none" stroke="#F1D49B" stroke-width="10"/>
+    <circle cx="673" cy="785" r="22" fill="url(#gold)"/>
+    </svg>

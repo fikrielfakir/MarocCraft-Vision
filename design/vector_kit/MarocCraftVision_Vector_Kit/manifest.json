@@ -1,0 +1,1009 @@
+{
+  "project": "MarocCraft Vision",
+  "type": "true editable SVG paths + PNG previews",
+  "count": 142,
+  "palette": {
+    "green": "#0B4D3F",
+    "gold": "#D8A247",
+    "cream": "#FFF9F0",
+    "sand": "#E7C89A",
+    "terracotta": "#B96343",
+    "mint": "#DDECE4"
+  },
+  "assets": [
+    {
+      "group": "01_Brand",
+      "name": "logo_emblem_gold",
+      "svg": "01_Brand/logo_emblem_gold.svg",
+      "png": "01_Brand/logo_emblem_gold.png",
+      "px": 512
+    },
+    {
+      "group": "01_Brand",
+      "name": "logo_emblem_green",
+      "svg": "01_Brand/logo_emblem_green.svg",
+      "png": "01_Brand/logo_emblem_green.png",
+      "px": 512
+    },
+    {
+      "group": "01_Brand",
+      "name": "logo_emblem_monochrome",
+      "svg": "01_Brand/logo_emblem_monochrome.svg",
+      "png": "01_Brand/logo_emblem_monochrome.png",
+      "px": 512
+    },
+    {
+      "group": "01_Brand",
+      "name": "logo_horizontal",
+      "svg": "01_Brand/logo_horizontal.svg",
+      "png": "01_Brand/logo_horizontal.png",
+      "px": 512
+    },
+    {
+      "group": "01_Brand",
+      "name": "logo_stacked",
+      "svg": "01_Brand/logo_stacked.svg",
+      "png": "01_Brand/logo_stacked.png",
+      "px": 512
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "home",
+      "svg": "02_UI_Icons/home.svg",
+      "png": "02_UI_Icons/home.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "explore",
+      "svg": "02_UI_Icons/explore.svg",
+      "png": "02_UI_Icons/explore.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "camera",
+      "svg": "02_UI_Icons/camera.svg",
+      "png": "02_UI_Icons/camera.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "users",
+      "svg": "02_UI_Icons/users.svg",
+      "png": "02_UI_Icons/users.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "profile",
+      "svg": "02_UI_Icons/profile.svg",
+      "png": "02_UI_Icons/profile.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "heart",
+      "svg": "02_UI_Icons/heart.svg",
+      "png": "02_UI_Icons/heart.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "heart_filled",
+      "svg": "02_UI_Icons/heart_filled.svg",
+      "png": "02_UI_Icons/heart_filled.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "search",
+      "svg": "02_UI_Icons/search.svg",
+      "png": "02_UI_Icons/search.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "notification",
+      "svg": "02_UI_Icons/notification.svg",
+      "png": "02_UI_Icons/notification.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "notification_active",
+      "svg": "02_UI_Icons/notification_active.svg",
+      "png": "02_UI_Icons/notification_active.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "menu",
+      "svg": "02_UI_Icons/menu.svg",
+      "png": "02_UI_Icons/menu.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "arrow_back",
+      "svg": "02_UI_Icons/arrow_back.svg",
+      "png": "02_UI_Icons/arrow_back.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "arrow_forward",
+      "svg": "02_UI_Icons/arrow_forward.svg",
+      "png": "02_UI_Icons/arrow_forward.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "chevron_left",
+      "svg": "02_UI_Icons/chevron_left.svg",
+      "png": "02_UI_Icons/chevron_left.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "chevron_right",
+      "svg": "02_UI_Icons/chevron_right.svg",
+      "png": "02_UI_Icons/chevron_right.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "chevron_down",
+      "svg": "02_UI_Icons/chevron_down.svg",
+      "png": "02_UI_Icons/chevron_down.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "close",
+      "svg": "02_UI_Icons/close.svg",
+      "png": "02_UI_Icons/close.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "help",
+      "svg": "02_UI_Icons/help.svg",
+      "png": "02_UI_Icons/help.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "settings",
+      "svg": "02_UI_Icons/settings.svg",
+      "png": "02_UI_Icons/settings.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "history",
+      "svg": "02_UI_Icons/history.svg",
+      "png": "02_UI_Icons/history.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "globe",
+      "svg": "02_UI_Icons/globe.svg",
+      "png": "02_UI_Icons/globe.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "privacy",
+      "svg": "02_UI_Icons/privacy.svg",
+      "png": "02_UI_Icons/privacy.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "logout",
+      "svg": "02_UI_Icons/logout.svg",
+      "png": "02_UI_Icons/logout.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "bookmark",
+      "svg": "02_UI_Icons/bookmark.svg",
+      "png": "02_UI_Icons/bookmark.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "share",
+      "svg": "02_UI_Icons/share.svg",
+      "png": "02_UI_Icons/share.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "filter",
+      "svg": "02_UI_Icons/filter.svg",
+      "png": "02_UI_Icons/filter.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "sliders",
+      "svg": "02_UI_Icons/sliders.svg",
+      "png": "02_UI_Icons/sliders.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "sort",
+      "svg": "02_UI_Icons/sort.svg",
+      "png": "02_UI_Icons/sort.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "grid",
+      "svg": "02_UI_Icons/grid.svg",
+      "png": "02_UI_Icons/grid.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "list",
+      "svg": "02_UI_Icons/list.svg",
+      "png": "02_UI_Icons/list.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "location",
+      "svg": "02_UI_Icons/location.svg",
+      "png": "02_UI_Icons/location.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "clock",
+      "svg": "02_UI_Icons/clock.svg",
+      "png": "02_UI_Icons/clock.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "check",
+      "svg": "02_UI_Icons/check.svg",
+      "png": "02_UI_Icons/check.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "check_circle",
+      "svg": "02_UI_Icons/check_circle.svg",
+      "png": "02_UI_Icons/check_circle.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "plus",
+      "svg": "02_UI_Icons/plus.svg",
+      "png": "02_UI_Icons/plus.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "minus",
+      "svg": "02_UI_Icons/minus.svg",
+      "png": "02_UI_Icons/minus.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "edit",
+      "svg": "02_UI_Icons/edit.svg",
+      "png": "02_UI_Icons/edit.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "delete",
+      "svg": "02_UI_Icons/delete.svg",
+      "png": "02_UI_Icons/delete.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "upload",
+      "svg": "02_UI_Icons/upload.svg",
+      "png": "02_UI_Icons/upload.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "download",
+      "svg": "02_UI_Icons/download.svg",
+      "png": "02_UI_Icons/download.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "gallery",
+      "svg": "02_UI_Icons/gallery.svg",
+      "png": "02_UI_Icons/gallery.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "replace",
+      "svg": "02_UI_Icons/replace.svg",
+      "png": "02_UI_Icons/replace.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "scan",
+      "svg": "02_UI_Icons/scan.svg",
+      "png": "02_UI_Icons/scan.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "sparkles",
+      "svg": "02_UI_Icons/sparkles.svg",
+      "png": "02_UI_Icons/sparkles.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "chip",
+      "svg": "02_UI_Icons/chip.svg",
+      "png": "02_UI_Icons/chip.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "compare",
+      "svg": "02_UI_Icons/compare.svg",
+      "png": "02_UI_Icons/compare.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "progress",
+      "svg": "02_UI_Icons/progress.svg",
+      "png": "02_UI_Icons/progress.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "warning",
+      "svg": "02_UI_Icons/warning.svg",
+      "png": "02_UI_Icons/warning.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "offline",
+      "svg": "02_UI_Icons/offline.svg",
+      "png": "02_UI_Icons/offline.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "box",
+      "svg": "02_UI_Icons/box.svg",
+      "png": "02_UI_Icons/box.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "store",
+      "svg": "02_UI_Icons/store.svg",
+      "png": "02_UI_Icons/store.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "chart",
+      "svg": "02_UI_Icons/chart.svg",
+      "png": "02_UI_Icons/chart.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "layers",
+      "svg": "02_UI_Icons/layers.svg",
+      "png": "02_UI_Icons/layers.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "language",
+      "svg": "02_UI_Icons/language.svg",
+      "png": "02_UI_Icons/language.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "calendar",
+      "svg": "02_UI_Icons/calendar.svg",
+      "png": "02_UI_Icons/calendar.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "award",
+      "svg": "02_UI_Icons/award.svg",
+      "png": "02_UI_Icons/award.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "stars",
+      "svg": "02_UI_Icons/stars.svg",
+      "png": "02_UI_Icons/stars.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "contact",
+      "svg": "02_UI_Icons/contact.svg",
+      "png": "02_UI_Icons/contact.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "phone",
+      "svg": "02_UI_Icons/phone.svg",
+      "png": "02_UI_Icons/phone.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "instagram",
+      "svg": "02_UI_Icons/instagram.svg",
+      "png": "02_UI_Icons/instagram.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "eye",
+      "svg": "02_UI_Icons/eye.svg",
+      "png": "02_UI_Icons/eye.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "lock",
+      "svg": "02_UI_Icons/lock.svg",
+      "png": "02_UI_Icons/lock.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "moon",
+      "svg": "02_UI_Icons/moon.svg",
+      "png": "02_UI_Icons/moon.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "sun",
+      "svg": "02_UI_Icons/sun.svg",
+      "png": "02_UI_Icons/sun.png",
+      "px": 256
+    },
+    {
+      "group": "02_UI_Icons",
+      "name": "maximize",
+      "svg": "02_UI_Icons/maximize.svg",
+      "png": "02_UI_Icons/maximize.png",
+      "px": 256
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "pottery",
+      "svg": "03_Craft_Categories/pottery.svg",
+      "png": "03_Craft_Categories/pottery.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "rug",
+      "svg": "03_Craft_Categories/rug.svg",
+      "png": "03_Craft_Categories/rug.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "leather",
+      "svg": "03_Craft_Categories/leather.svg",
+      "png": "03_Craft_Categories/leather.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "lantern",
+      "svg": "03_Craft_Categories/lantern.svg",
+      "png": "03_Craft_Categories/lantern.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "jewelry",
+      "svg": "03_Craft_Categories/jewelry.svg",
+      "png": "03_Craft_Categories/jewelry.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "wood",
+      "svg": "03_Craft_Categories/wood.svg",
+      "png": "03_Craft_Categories/wood.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "copper",
+      "svg": "03_Craft_Categories/copper.svg",
+      "png": "03_Craft_Categories/copper.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "basket",
+      "svg": "03_Craft_Categories/basket.svg",
+      "png": "03_Craft_Categories/basket.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "zellige",
+      "svg": "03_Craft_Categories/zellige.svg",
+      "png": "03_Craft_Categories/zellige.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "fabric",
+      "svg": "03_Craft_Categories/fabric.svg",
+      "png": "03_Craft_Categories/fabric.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "glass",
+      "svg": "03_Craft_Categories/glass.svg",
+      "png": "03_Craft_Categories/glass.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "embroidery",
+      "svg": "03_Craft_Categories/embroidery.svg",
+      "png": "03_Craft_Categories/embroidery.png",
+      "px": 512
+    },
+    {
+      "group": "03_Craft_Categories",
+      "name": "carving",
+      "svg": "03_Craft_Categories/carving.svg",
+      "png": "03_Craft_Categories/carving.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "scan_photo",
+      "svg": "04_Illustrations_AI/scan_photo.svg",
+      "png": "04_Illustrations_AI/scan_photo.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "camera_upload",
+      "svg": "04_Illustrations_AI/camera_upload.svg",
+      "png": "04_Illustrations_AI/camera_upload.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "analysis_ai",
+      "svg": "04_Illustrations_AI/analysis_ai.svg",
+      "png": "04_Illustrations_AI/analysis_ai.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "similar_products",
+      "svg": "04_Illustrations_AI/similar_products.svg",
+      "png": "04_Illustrations_AI/similar_products.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "no_results",
+      "svg": "04_Illustrations_AI/no_results.svg",
+      "png": "04_Illustrations_AI/no_results.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "no_favorites",
+      "svg": "04_Illustrations_AI/no_favorites.svg",
+      "png": "04_Illustrations_AI/no_favorites.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "no_connection",
+      "svg": "04_Illustrations_AI/no_connection.svg",
+      "png": "04_Illustrations_AI/no_connection.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "upload_product",
+      "svg": "04_Illustrations_AI/upload_product.svg",
+      "png": "04_Illustrations_AI/upload_product.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "analysis_success",
+      "svg": "04_Illustrations_AI/analysis_success.svg",
+      "png": "04_Illustrations_AI/analysis_success.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "ai_processing",
+      "svg": "04_Illustrations_AI/ai_processing.svg",
+      "png": "04_Illustrations_AI/ai_processing.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "artisan_market",
+      "svg": "04_Illustrations_AI/artisan_market.svg",
+      "png": "04_Illustrations_AI/artisan_market.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "artisanal_heritage",
+      "svg": "04_Illustrations_AI/artisanal_heritage.svg",
+      "png": "04_Illustrations_AI/artisanal_heritage.png",
+      "px": 512
+    },
+    {
+      "group": "04_Illustrations_AI",
+      "name": "comparison_metrics",
+      "svg": "04_Illustrations_AI/comparison_metrics.svg",
+      "png": "04_Illustrations_AI/comparison_metrics.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "star_6_point",
+      "svg": "05_Motifs_Ornements/star_6_point.svg",
+      "png": "05_Motifs_Ornements/star_6_point.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "star_8_point",
+      "svg": "05_Motifs_Ornements/star_8_point.svg",
+      "png": "05_Motifs_Ornements/star_8_point.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "star_10_point",
+      "svg": "05_Motifs_Ornements/star_10_point.svg",
+      "png": "05_Motifs_Ornements/star_10_point.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "star_12_point",
+      "svg": "05_Motifs_Ornements/star_12_point.svg",
+      "png": "05_Motifs_Ornements/star_12_point.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "zellige_diamond_tile",
+      "svg": "05_Motifs_Ornements/zellige_diamond_tile.svg",
+      "png": "05_Motifs_Ornements/zellige_diamond_tile.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "zellige_rosette_tile",
+      "svg": "05_Motifs_Ornements/zellige_rosette_tile.svg",
+      "png": "05_Motifs_Ornements/zellige_rosette_tile.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "corner_gold",
+      "svg": "05_Motifs_Ornements/corner_gold.svg",
+      "png": "05_Motifs_Ornements/corner_gold.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "corner_mint",
+      "svg": "05_Motifs_Ornements/corner_mint.svg",
+      "png": "05_Motifs_Ornements/corner_mint.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "arch_outline",
+      "svg": "05_Motifs_Ornements/arch_outline.svg",
+      "png": "05_Motifs_Ornements/arch_outline.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "arch_filled",
+      "svg": "05_Motifs_Ornements/arch_filled.svg",
+      "png": "05_Motifs_Ornements/arch_filled.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "sand_waves",
+      "svg": "05_Motifs_Ornements/sand_waves.svg",
+      "png": "05_Motifs_Ornements/sand_waves.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "green_gold_waves",
+      "svg": "05_Motifs_Ornements/green_gold_waves.svg",
+      "png": "05_Motifs_Ornements/green_gold_waves.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "medina_skyline",
+      "svg": "05_Motifs_Ornements/medina_skyline.svg",
+      "png": "05_Motifs_Ornements/medina_skyline.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "palm_silhouette",
+      "svg": "05_Motifs_Ornements/palm_silhouette.svg",
+      "png": "05_Motifs_Ornements/palm_silhouette.png",
+      "px": 512
+    },
+    {
+      "group": "05_Motifs_Ornements",
+      "name": "divider_diamonds",
+      "svg": "05_Motifs_Ornements/divider_diamonds.svg",
+      "png": "05_Motifs_Ornements/divider_diamonds.png",
+      "px": 512
+    },
+    {
+      "group": "06_Vector_Backgrounds",
+      "name": "ivory_corner_waves",
+      "svg": "06_Vector_Backgrounds/ivory_corner_waves.svg",
+      "png": "06_Vector_Backgrounds/ivory_corner_waves.png",
+      "px": 1080
+    },
+    {
+      "group": "06_Vector_Backgrounds",
+      "name": "desert_gradient_layers",
+      "svg": "06_Vector_Backgrounds/desert_gradient_layers.svg",
+      "png": "06_Vector_Backgrounds/desert_gradient_layers.png",
+      "px": 1080
+    },
+    {
+      "group": "06_Vector_Backgrounds",
+      "name": "dark_green_zellige",
+      "svg": "06_Vector_Backgrounds/dark_green_zellige.svg",
+      "png": "06_Vector_Backgrounds/dark_green_zellige.png",
+      "px": 1080
+    },
+    {
+      "group": "06_Vector_Backgrounds",
+      "name": "ivory_arch_frame",
+      "svg": "06_Vector_Backgrounds/ivory_arch_frame.svg",
+      "png": "06_Vector_Backgrounds/ivory_arch_frame.png",
+      "px": 1080
+    },
+    {
+      "group": "06_Vector_Backgrounds",
+      "name": "minimal_catalogue",
+      "svg": "06_Vector_Backgrounds/minimal_catalogue.svg",
+      "png": "06_Vector_Backgrounds/minimal_catalogue.png",
+      "px": 1080
+    },
+    {
+      "group": "06_Vector_Backgrounds",
+      "name": "admin_dashboard",
+      "svg": "06_Vector_Backgrounds/admin_dashboard.svg",
+      "png": "06_Vector_Backgrounds/admin_dashboard.png",
+      "px": 1080
+    },
+    {
+      "group": "06_Vector_Backgrounds",
+      "name": "green_hero_header",
+      "svg": "06_Vector_Backgrounds/green_hero_header.svg",
+      "png": "06_Vector_Backgrounds/green_hero_header.png",
+      "px": 1080
+    },
+    {
+      "group": "06_Vector_Backgrounds",
+      "name": "transparent_corners",
+      "svg": "06_Vector_Backgrounds/transparent_corners.svg",
+      "png": "06_Vector_Backgrounds/transparent_corners.png",
+      "px": 1080
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "similarity_92",
+      "svg": "07_UI_Components/similarity_92.svg",
+      "png": "07_UI_Components/similarity_92.png",
+      "px": 640
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "similarity_87",
+      "svg": "07_UI_Components/similarity_87.svg",
+      "png": "07_UI_Components/similarity_87.png",
+      "px": 640
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "pending",
+      "svg": "07_UI_Components/pending.svg",
+      "png": "07_UI_Components/pending.png",
+      "px": 640
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "success",
+      "svg": "07_UI_Components/success.svg",
+      "png": "07_UI_Components/success.png",
+      "px": 640
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "error",
+      "svg": "07_UI_Components/error.svg",
+      "png": "07_UI_Components/error.png",
+      "px": 640
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "new",
+      "svg": "07_UI_Components/new.svg",
+      "png": "07_UI_Components/new.png",
+      "px": 640
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "button_primary",
+      "svg": "07_UI_Components/button_primary.svg",
+      "png": "07_UI_Components/button_primary.png",
+      "px": 720
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "button_secondary",
+      "svg": "07_UI_Components/button_secondary.svg",
+      "png": "07_UI_Components/button_secondary.png",
+      "px": 720
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "button_gold",
+      "svg": "07_UI_Components/button_gold.svg",
+      "png": "07_UI_Components/button_gold.png",
+      "px": 720
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "scan_corners",
+      "svg": "07_UI_Components/scan_corners.svg",
+      "png": "07_UI_Components/scan_corners.png",
+      "px": 512
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "analysis_ring",
+      "svg": "07_UI_Components/analysis_ring.svg",
+      "png": "07_UI_Components/analysis_ring.png",
+      "px": 512
+    },
+    {
+      "group": "07_UI_Components",
+      "name": "loading_orbit",
+      "svg": "07_UI_Components/loading_orbit.svg",
+      "png": "07_UI_Components/loading_orbit.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "01_Poterie_Icon",
+      "svg": "08_Existing_Craft_Vectors/01_Poterie_Icon.svg",
+      "png": "08_Existing_Craft_Vectors/01_Poterie_Icon.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "02_Tapis_Amazigh",
+      "svg": "08_Existing_Craft_Vectors/02_Tapis_Amazigh.svg",
+      "png": "08_Existing_Craft_Vectors/02_Tapis_Amazigh.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "03_Sac_Cuir",
+      "svg": "08_Existing_Craft_Vectors/03_Sac_Cuir.svg",
+      "png": "08_Existing_Craft_Vectors/03_Sac_Cuir.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "04_Lanterne_Marocaine",
+      "svg": "08_Existing_Craft_Vectors/04_Lanterne_Marocaine.svg",
+      "png": "08_Existing_Craft_Vectors/04_Lanterne_Marocaine.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "05_Bijoux_Artisanaux",
+      "svg": "08_Existing_Craft_Vectors/05_Bijoux_Artisanaux.svg",
+      "png": "08_Existing_Craft_Vectors/05_Bijoux_Artisanaux.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "06_Assiette_Zellige",
+      "svg": "08_Existing_Craft_Vectors/06_Assiette_Zellige.svg",
+      "png": "08_Existing_Craft_Vectors/06_Assiette_Zellige.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "07_Recherche_Par_Image",
+      "svg": "08_Existing_Craft_Vectors/07_Recherche_Par_Image.svg",
+      "png": "08_Existing_Craft_Vectors/07_Recherche_Par_Image.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "08_Aucun_Resultat",
+      "svg": "08_Existing_Craft_Vectors/08_Aucun_Resultat.svg",
+      "png": "08_Existing_Craft_Vectors/08_Aucun_Resultat.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "09_Rosace_Geometrique",
+      "svg": "08_Existing_Craft_Vectors/09_Rosace_Geometrique.svg",
+      "png": "08_Existing_Craft_Vectors/09_Rosace_Geometrique.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "10_Porte_Medina",
+      "svg": "08_Existing_Craft_Vectors/10_Porte_Medina.svg",
+      "png": "08_Existing_Craft_Vectors/10_Porte_Medina.png",
+      "px": 512
+    },
+    {
+      "group": "08_Existing_Craft_Vectors",
+      "name": "11_Ajouter_Produit",
+      "svg": "08_Existing_Craft_Vectors/11_Ajouter_Produit.svg",
+      "png": "08_Existing_Craft_Vectors/11_Ajouter_Produit.png",
+      "px": 512
+    }
+  ]
+}

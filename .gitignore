@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+apps/backend/.env
+apps/backend/db.sqlite3
+apps/backend/media/
+apps/backend/staticfiles/
+apps/backend/.test-media/
+.pytest_cache/
+
+# Node / Expo
+node_modules/
+apps/mobile/.expo/
+apps/mobile/dist/
+apps/mobile/.env
+apps/mobile/ios/
+apps/mobile/android/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+apps/mobile/expo-env.d.ts

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Vase traditionnel marocain en terre cuite avec motifs artisanaux">
+  <defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="0.9"><stop stop-color="#F9C479"/><stop offset=".19" stop-color="#D98543"/><stop offset=".53" stop-color="#B85B2B"/><stop offset=".81" stop-color="#C86A33"/><stop offset="1" stop-color="#7A351D"/></linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#A34420"/><stop offset=".32" stop-color="#E7A363"/><stop offset=".75" stop-color="#CB6E35"/><stop offset="1" stop-color="#8F3A20"/></linearGradient>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#103F36"/><stop offset=".5" stop-color="#166C57"/><stop offset="1" stop-color="#0C3E34"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#F5DA9C"/><stop offset=".5" stop-color="#D8A847"/><stop offset="1" stop-color="#A96B2C"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-30%" width="150%" height="170%"><feGaussianBlur stdDeviation="23"/></filter>
+    <clipPath id="vaseClip"><path d="M431 208 C433 247 435 280 416 324 C393 369 296 401 247 500 C203 589 222 723 287 796 C335 850 426 881 512 881 C598 881 689 850 737 796 C802 723 821 589 777 500 C728 401 631 369 608 324 C589 280 591 247 593 208 Z"/></clipPath>
+    <g id="petal"><path d="M512 543 Q474 498 512 465 Q550 498 512 543Z" fill="#F7E2B3" stroke="#D0A25C" stroke-width="4"/></g>
+  </defs>
+  <ellipse cx="512" cy="900" rx="269" ry="32" fill="#3D291C" opacity=".14" filter="url(#shadow)"/>
+  <path d="M431 208 C433 247 435 280 416 324 C393 369 296 401 247 500 C203 589 222 723 287 796 C335 850 426 881 512 881 C598 881 689 850 737 796 C802 723 821 589 777 500 C728 401 631 369 608 324 C589 280 591 247 593 208 Z" fill="url(#clay)" stroke="#78381E" stroke-width="13" stroke-linejoin="round"/>
+  <g clip-path="url(#vaseClip)">
+    <path d="M275 547 Q512 474 749 547 L790 601 Q513 540 234 601 Z" fill="url(#glaze)"/>
+    <path d="M231 605 Q512 548 793 605" fill="none" stroke="url(#gold)" stroke-width="17"/>
+    <path d="M241 733 Q512 785 783 733" fill="none" stroke="#8B3C22" stroke-width="19"/>
+    <path d="M240 752 Q512 803 785 752" fill="none" stroke="#F0C88F" stroke-width="11"/>
+    <path d="M256 787 Q511 839 765 787" fill="none" stroke="#0C5547" stroke-width="17"/>
+    <path d="M245 498 Q512 445 779 498" fill="none" stroke="#F8DAA4" stroke-width="11"/>
+    <path d="M268 521 Q512 466 757 521" fill="none" stroke="#78381E" stroke-width="5" opacity=".6"/>
+    <g fill="none" stroke="#F6E0B1" stroke-width="7" opacity=".96">
+      <path d="M325 564 l23 -23 23 23 -23 23z M402 557 l23 -23 23 23 -23 23z M479 550 l23 -23 23 23 -23 23z M556 557 l23 -23 23 23 -23 23z M633 564 l23 -23 23 23 -23 23z"/>
+      <path d="M286 626 q65 32 130 0 t130 0 t130 0"/>
+    </g>
+    <g transform="translate(0 45)">
+      <circle cx="512" cy="627" r="120" fill="none" stroke="#F4C779" stroke-width="14"/>
+      <circle cx="512" cy="627" r="96" fill="none" stroke="#0E5949" stroke-width="9"/>
+      <g fill="#F6D69D" stroke="#7B3C25" stroke-width="4">
+        <path d="M512 552 Q542 599 512 627 Q482 599 512 552Z"/>
+        <path d="M512 702 Q542 655 512 627 Q482 655 512 702Z"/>
+        <path d="M437 627 Q484 597 512 627 Q484 657 437 627Z"/>
+        <path d="M587 627 Q540 597 512 627 Q540 657 587 627Z"/>
+        <path d="M457 572 Q508 588 512 627 Q473 623 457 572Z"/>
+        <path d="M567 572 Q516 588 512 627 Q551 623 567 572Z"/>
+        <path d="M457 682 Q508 666 512 627 Q473 631 457 682Z"/>
+        <path d="M567 682 Q516 666 512 627 Q551 631 567 682Z"/>
+      </g>
+      <circle cx="512" cy="627" r="20" fill="#124A3D" stroke="#E6B55E" stroke-width="7"/>
+    </g>
+    <g fill="#F1CB8C" stroke="#0D5143" stroke-width="5">
+      <path d="M324 664 l25 -35 25 35 -25 35z M650 664 l25 -35 25 35 -25 35z"/>
+    </g>
+    <path d="M311 760 Q512 805 713 760" fill="none" stroke="#DEAC64" stroke-width="6" stroke-dasharray="15 10"/>
+    <path d="M298 461 C321 415 390 367 418 356" stroke="#FFD698" stroke-width="22" opacity=".44" fill="none" stroke-linecap="round"/>
+    <path d="M286 508 Q261 588 281 661" stroke="#FFD9AA" stroke-width="20" opacity=".3" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M414 276 Q512 312 610 276" fill="none" stroke="#72361F" stroke-width="10"/>
+  <path d="M418 241 Q512 271 606 241" fill="none" stroke="#F6D198" stroke-width="12"/>
+  <rect x="422" y="191" width="180" height="56" rx="17" fill="url(#neck)" stroke="#78381E" stroke-width="11"/>
+  <ellipse cx="512" cy="194" rx="102" ry="31" fill="#B45C2E" stroke="#78381E" stroke-width="10"/>
+  <ellipse cx="512" cy="192" rx="80" ry="17" fill="#64311F"/>
+  <ellipse cx="512" cy="190" rx="59" ry="10" fill="#B96636"/>
+  <path d="M449 216 H575" stroke="#F5C78A" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  <path d="M330 810 Q512 911 694 810" fill="none" stroke="#F3C686" stroke-width="12" opacity=".7"/>
+</svg>

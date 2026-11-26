@@ -1,0 +1,181 @@
+{
+  "project": "MarocCraft Vision",
+  "language": "fr",
+  "platform": "mobile application (React Native / Expo recommended)",
+  "viewport_dp": [
+    390,
+    844
+  ],
+  "export_px": [
+    780,
+    1688
+  ],
+  "design_tokens": {
+    "colors": {
+      "green": "#182F30",
+      "terra": "#B96344",
+      "sand": "#E7C89A",
+      "gold": "#C69C53",
+      "ivory": "#F6F1E9",
+      "white": "#FFFCF7",
+      "charcoal": "#242B2A",
+      "sage": "#788781"
+    },
+    "fonts": {
+      "headings": "Noto Serif Display / Cormorant Garamond",
+      "ui": "Inter / Manrope"
+    },
+    "radius_px": {
+      "card": 18,
+      "button": 12,
+      "sheet": 28
+    },
+    "spacing_base_px": 8
+  },
+  "screens": [
+    {
+      "index": 1,
+      "name": "splash",
+      "file": "screens/01_splash.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 2,
+      "name": "onboarding",
+      "file": "screens/02_onboarding.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 3,
+      "name": "accueil",
+      "file": "screens/03_accueil.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 4,
+      "name": "recherche_initiale",
+      "file": "screens/04_recherche_initiale.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 5,
+      "name": "recherche_image_choisie",
+      "file": "screens/05_recherche_image_choisie.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 6,
+      "name": "analyse_en_cours",
+      "file": "screens/06_analyse_en_cours.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 7,
+      "name": "resultats",
+      "file": "screens/07_resultats.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 8,
+      "name": "filtres",
+      "file": "screens/08_filtres.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 9,
+      "name": "aucun_resultat",
+      "file": "screens/09_aucun_resultat.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 10,
+      "name": "fiche_produit",
+      "file": "screens/10_fiche_produit.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 11,
+      "name": "explorer_catalogue",
+      "file": "screens/11_explorer_catalogue.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 12,
+      "name": "artisans",
+      "file": "screens/12_artisans.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 13,
+      "name": "profil_artisan",
+      "file": "screens/13_profil_artisan.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 14,
+      "name": "favoris",
+      "file": "screens/14_favoris.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 15,
+      "name": "profil_parametres",
+      "file": "screens/15_profil_parametres.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 16,
+      "name": "admin_dashboard",
+      "file": "screens/16_admin_dashboard.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 17,
+      "name": "formulaire_produit",
+      "file": "screens/17_formulaire_produit.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    },
+    {
+      "index": 18,
+      "name": "laboratoire_ia",
+      "file": "screens/18_laboratoire_ia.png",
+      "resolution": "780x1688",
+      "reference_device": "390x844 dp"
+    }
+  ],
+  "assets": [
+    "01_tagine_bleu",
+    "02_assiette_zellige",
+    "03_tapis_amazigh",
+    "04_sac_cuir",
+    "05_lanterne_laiton",
+    "06_panier_tresse",
+    "07_bijou_artisanal",
+    "08_vase_terracotta",
+    "09_tagine_terracotta"
+  ],
+  "notes": [
+    "Original independently rendered UI references; these PNGs are not a cut-up collage.",
+    "The product visuals are original decorative vector illustrations (not product photographs).",
+    "Prices, names and metrics are demo content, not actual listings or measured model performance.",
+    "Use actual product images with explicit usage rights in the final catalog.",
+    "Use the PNGs as visual references; implement native components, do not display a screenshot as the app UI."
+  ]
+}

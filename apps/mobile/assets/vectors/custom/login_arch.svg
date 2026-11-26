@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Secure Moroccan door">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9D998"/><stop offset=".55" stop-color="#D8A247"/><stop offset="1" stop-color="#AD7832"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#17735E"/><stop offset="1" stop-color="#053F36"/></linearGradient>
+    <linearGradient id="gTerr" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#E6A06D"/><stop offset="1" stop-color="#A95335"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="262" r="200" fill="#F5E6D4"/>
+  <rect x="112" y="420" width="288" height="16" rx="8" fill="#E2C7A0"/>
+  <!-- wall -->
+  <path d="M132 420V214h248v206z" fill="#EBC9A3"/>
+  <path d="M132 214h248" stroke="#D9AE82" stroke-width="6"/>
+  <path d="M132 232h248M132 250h248" stroke="#E2BB92" stroke-width="3" stroke-dasharray="10 10"/>
+  <!-- pointed horseshoe arch frame -->
+  <path d="M164 420V258c0-74 40-124 92-150 52 26 92 76 92 150v162z" fill="url(#gGold)"/>
+  <path d="M186 420V262c0-60 30-102 70-124 40 22 70 64 70 124v158z" fill="url(#gGreen)"/>
+  <!-- door panels -->
+  <path d="M256 150v270" stroke="#0A5A49" stroke-width="5"/>
+  <rect x="204" y="290" width="40" height="110" rx="8" fill="none" stroke="#2A8C72" stroke-width="4"/>
+  <rect x="268" y="290" width="40" height="110" rx="8" fill="none" stroke="#2A8C72" stroke-width="4"/>
+  <!-- zellige star in the tympanum -->
+  <polygon points="256,176 265,197 288,190 277,210 298,222 275,228 279,251 261,238 256,260 251,238 233,251 237,228 214,222 235,210 224,190 247,197" fill="url(#gGold)"/>
+  <circle cx="256" cy="219" r="9" fill="#0A5A49"/>
+  <!-- golden lock & key -->
+  <circle cx="256" cy="324" r="30" fill="url(#gGold)"/>
+  <circle cx="256" cy="317" r="9" fill="#053F36"/>
+  <path d="M250 322l-5 22h22l-5-22z" fill="#053F36"/>
+  <!-- door knockers -->
+  <circle cx="232" cy="352" r="7" fill="none" stroke="url(#gGold)" stroke-width="4"/>
+  <circle cx="280" cy="352" r="7" fill="none" stroke="url(#gGold)" stroke-width="4"/>
+  <!-- plants -->
+  <path d="M146 420c-8-30 2-56 18-70-4 24 2 44 6 70z" fill="#5E9C7C"/>
+  <path d="M366 420c8-30-2-56-18-70 4 24-2 44-6 70z" fill="#5E9C7C"/>
+  <ellipse cx="150" cy="420" rx="22" ry="10" fill="url(#gTerr)"/>
+  <ellipse cx="362" cy="420" rx="22" ry="10" fill="url(#gTerr)"/>
+  <!-- sparkles -->
+  <path d="m104 150 8 16 16 8-16 8-8 16-8-16-16-8 16-8z" fill="#DEB465"/>
+  <path d="m412 118 6 12 12 6-12 6-6 12-6-12-12-6 12-6z" fill="#DEB465"/>
+</svg>

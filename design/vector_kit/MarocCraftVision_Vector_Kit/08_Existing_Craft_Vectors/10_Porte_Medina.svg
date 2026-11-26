@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="MarocCraft Vision Porte_Medina"><defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3B46F"/><stop offset=".45" stop-color="#CA7138"/><stop offset="1" stop-color="#943E24"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFE5A2"/><stop offset=".45" stop-color="#D6A042"/><stop offset="1" stop-color="#AD7132"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1F7D67"/><stop offset=".5" stop-color="#075442"/><stop offset="1" stop-color="#063B34"/></linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DE9757"/><stop offset=".52" stop-color="#B76030"/><stop offset="1" stop-color="#8A3A24"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF9EB"/><stop offset="1" stop-color="#F0DAB7"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#FFF2A2"/><stop offset=".6" stop-color="#EAB257"/><stop offset="1" stop-color="#9C5F33"/></linearGradient>
+    <filter id="ds" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="15"/></filter>
+    </defs><ellipse cx="512" cy="902" rx="320" ry="22" opacity=".13" filter="url(#ds)"/>
+<path d="M201 860 V449 C201 276 340 142 512 108 C684 142 823 276 823 449 V860Z" fill="url(#cream)" stroke="#C99558" stroke-width="27"/>
+<path d="M265 856 V459 C265 335 354 240 512 187 C670 240 759 335 759 459 V856Z" fill="url(#gold)" stroke="#9F6E3A" stroke-width="10"/>
+<path d="M306 850 V472 C306 371 381 297 512 239 C643 297 718 371 718 472 V850Z" fill="url(#green)" stroke="#0B473B" stroke-width="11"/>
+<path d="M512 262 V842" stroke="#D0A157" stroke-width="10"/>
+<path d="M338 496 H685 M338 617 H685 M338 738 H685" stroke="#D3A45D" stroke-width="8" opacity=".85"/>
+<g fill="none" stroke="#D6AD68" stroke-width="8"><path d="M403 398 l57 -57 57 57 -57 57z M565 398 l57 -57 57 57 -57 57z M403 554 l57 -57 57 57 -57 57z M565 554 l57 -57 57 57 -57 57z"/></g>
+<circle cx="476" cy="670" r="15" fill="url(#gold)"/><circle cx="548" cy="670" r="15" fill="url(#gold)"/>
+<path d="M232 877 H794" stroke="#B87D47" stroke-width="29" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="MarocCraft Vision Recherche_Par_Image"><defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3B46F"/><stop offset=".45" stop-color="#CA7138"/><stop offset="1" stop-color="#943E24"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFE5A2"/><stop offset=".45" stop-color="#D6A042"/><stop offset="1" stop-color="#AD7132"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1F7D67"/><stop offset=".5" stop-color="#075442"/><stop offset="1" stop-color="#063B34"/></linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DE9757"/><stop offset=".52" stop-color="#B76030"/><stop offset="1" stop-color="#8A3A24"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF9EB"/><stop offset="1" stop-color="#F0DAB7"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#FFF2A2"/><stop offset=".6" stop-color="#EAB257"/><stop offset="1" stop-color="#9C5F33"/></linearGradient>
+    <filter id="ds" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="15"/></filter>
+    </defs><ellipse cx="512" cy="910" rx="246" ry="26" opacity=".1" filter="url(#ds)"/>
+<path d="M309 128 H715 Q755 128 755 169 V834 Q755 875 715 875 H309 Q269 875 269 834 V169 Q269 128 309 128Z" fill="url(#cream)" stroke="#0C4C41" stroke-width="27"/>
+<path d="M295 206 H729 V788 H295Z" fill="#DDF0E7"/>
+<rect x="432" y="153" width="160" height="19" rx="10" fill="#0E4C40"/>
+<circle cx="512" cy="828" r="21" fill="#C7A166"/>
+<path d="M370 328 h65 v17 h-48 v48 h-17z M653 328 h-65 v17 h48 v48 h17z M370 656 h65 v-17 h-48 v-48 h-17z M653 656 h-65 v-17 h48 v-48 h17z" fill="#D39B45"/>
+<path d="M465 386 C470 424 446 448 424 482 C399 520 411 581 442 607 C461 626 562 626 581 607 C612 581 625 520 600 482 C578 448 554 424 559 386Z" fill="url(#clay)" stroke="#8B4727" stroke-width="11"/>
+<ellipse cx="512" cy="387" rx="58" ry="17" fill="#E5A15C" stroke="#793B22" stroke-width="11"/>
+<path d="M433 525 Q512 478 590 525 M437 554 Q512 512 587 554" stroke="#0B594D" stroke-width="17" fill="none"/>
+<path d="M492 471 l20 -20 20 20 -20 20z M492 571 l20 -20 20 20 -20 20z" fill="#0D5646"/>
+<circle cx="721" cy="713" r="94" fill="url(#gold)" stroke="#98612F" stroke-width="12"/>
+<path d="M676 699 h86 v53 h-86z M691 685 h24 l8 -15 h32 l8 15" fill="none" stroke="#0B4B40" stroke-width="16" stroke-linejoin="round"/>
+<circle cx="719" cy="725" r="21" fill="none" stroke="#0B4B40" stroke-width="11"/>
+<path d="M210 302 l-14 -42 -42 -14 42 -14 14 -42 14 42 42 14 -42 14z M815 451 l-10 -30 -30 -10 30 -10 10 -30 10 30 30 10 -30 10z" fill="#D4A350"/>
+</svg>

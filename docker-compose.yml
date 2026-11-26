@@ -1,0 +1,27 @@
+# Optional infrastructure for MarocCraft Vision.
+#   docker compose up -d db redis
+# then in apps/backend/.env:
+#   DATABASE_URL=postgres://maroccraft:maroccraft@localhost:5432/maroccraft
+#   REDIS_URL=redis://localhost:6379/0
+#   CBIR_SEARCH_BACKEND=pgvector
+# and start a worker:  celery -A config worker -l info   (from apps/backend, venv active)
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: maroccraft
+      POSTGRES_USER: maroccraft
+      POSTGRES_PASSWORD: maroccraft
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maroccraft"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+volumes:
+  pgdata:

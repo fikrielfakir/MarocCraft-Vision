@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+    <defs>
+      <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#EFE1CD"/><stop offset="1" stop-color="#C5A983"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#fffaf1" stop-opacity=".8"/><stop offset="1" stop-color="#fffaf1" stop-opacity="0"/></radialGradient>
+      <linearGradient id="porcelain" x1="0" x2="1"><stop stop-color="#d5f0ec"/><stop offset=".25" stop-color="#fffdf0"/><stop offset=".55" stop-color="#e9f1e4"/><stop offset="1" stop-color="#b1cbc6"/></linearGradient>
+      <linearGradient id="terracotta" x1="0" x2="1"><stop stop-color="#8b3d25"/><stop offset=".23" stop-color="#c97343"/><stop offset=".68" stop-color="#e6a36f"/><stop offset="1" stop-color="#a4492b"/></linearGradient>
+      <linearGradient id="leather" x1="0" x2="1"><stop stop-color="#753517"/><stop offset=".3" stop-color="#b46e38"/><stop offset=".66" stop-color="#d39a63"/><stop offset="1" stop-color="#744125"/></linearGradient>
+      <linearGradient id="brass" x1="0" x2="1"><stop stop-color="#775326"/><stop offset=".25" stop-color="#f3d58c"/><stop offset=".55" stop-color="#c69c53"/><stop offset="1" stop-color="#80531d"/></linearGradient>
+      <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+      <clipPath id="plateclip"><circle cx="512" cy="514" r="258"/></clipPath>
+    </defs>
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <circle cx="370" cy="320" r="430" fill="url(#glow)"/>
+    <path d="M0 760 C250 710 390 740 630 738 C810 735 920 735 1024 720 V1024 H0Z" fill="#fff7eb" opacity=".28"/>
+    <ellipse cx="510" cy="835" rx="340" ry="60" fill="#4d3629" opacity=".16" filter="url(#shadow)"/>
+    <line x1="512" y1="141" x2="512" y2="235" stroke="#806331" stroke-width="21"/>
+  <path d="M452 233 Q452 171 512 171 Q573 171 573 233" fill="none" stroke="#C6A260" stroke-width="21"/>
+  <path d="M379 314 L443 237 H582 L648 314 L713 381 L675 745 L590 813 H430 L341 745 L306 381Z" fill="url(#brass)" stroke="#79582A" stroke-width="14"/>
+  <path d="M381 404 L646 404 L619 708 L412 708Z" fill="#CFC8A4" opacity=".88"/>
+  <path d="M512 409 L610 551 L510 700 L414 551Z" fill="#EED5A0" stroke="#86602D" stroke-width="17"/>
+  <path d="M512 443 L570 547 L512 646 L456 549Z" fill="#AE8B50" stroke="#E7CF92" stroke-width="10"/>
+  <path d="M377 383 H650 M360 751 H670 M410 310 H621" stroke="#6C512F" stroke-width="15"/>
+  <polygon points="512,511 542,556 512,601 481,556" fill="#FFF0B1"/>
+  <circle cx="400" cy="336" r="8" fill="#6E4C20"/><circle cx="455" cy="336" r="8" fill="#6E4C20"/><circle cx="510" cy="336" r="8" fill="#6E4C20"/><circle cx="565" cy="336" r="8" fill="#6E4C20"/><circle cx="620" cy="336" r="8" fill="#6E4C20"/><circle cx="400" cy="727" r="8" fill="#6E4C20"/><circle cx="455" cy="727" r="8" fill="#6E4C20"/><circle cx="510" cy="727" r="8" fill="#6E4C20"/><circle cx="565" cy="727" r="8" fill="#6E4C20"/><circle cx="620" cy="727" r="8" fill="#6E4C20"/></svg>

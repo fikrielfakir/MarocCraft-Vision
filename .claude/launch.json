@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "apps/backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["apps/backend/manage.py", "runserver", "0.0.0.0:8000"],
+      "port": 8000,
+      "url": "http://localhost:8000"
+    },
+    {
+      "name": "mobile-web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["expo", "start", "--web", "--port", "8081", "--clear"],
+      "cwd": "apps/mobile",
+      "port": 8081
+    }
+  ]
+}

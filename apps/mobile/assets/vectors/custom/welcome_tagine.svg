@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Decorated tagine under a zellige arch">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9D998"/><stop offset=".55" stop-color="#D8A247"/><stop offset="1" stop-color="#AD7832"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#17735E"/><stop offset="1" stop-color="#053F36"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#3D6FD1"/><stop offset="1" stop-color="#18328F"/></linearGradient>
+    <linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF9F0"/><stop offset="1" stop-color="#F3E2CA"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="262" r="200" fill="#F5E6D4"/>
+  <!-- arch with zellige border -->
+  <path d="M136 440V250c0-84 54-140 120-164 66 24 120 80 120 164v190z" fill="url(#gGreen)"/>
+  <path d="M160 440V256c0-68 42-114 96-136 54 22 96 68 96 136v184z" fill="url(#gSand)"/>
+  <g fill="#D8A247">
+    <path d="m148 300 8 8-8 8-8-8zM148 340l8 8-8 8-8-8zM148 380l8 8-8 8-8-8zM364 300l8 8-8 8-8-8zM364 340l8 8-8 8-8-8zM364 380l8 8-8 8-8-8z"/>
+    <path d="m256 98 8 8-8 8-8-8zM200 128l7 7-7 7-7-7zM312 128l7 7-7 7-7-7z"/>
+  </g>
+  <!-- tagine lid -->
+  <path d="M256 196c-8 0-14 6-14 14s4 12 6 14l-62 106h140l-62-106c2-2 6-6 6-14s-6-14-14-14z" fill="url(#gBlue)"/>
+  <path d="M206 300h100M220 274h72M234 250h44" stroke="#F4EEDF" stroke-width="7" stroke-linecap="round"/>
+  <path d="m256 262 10 12-10 12-10-12z" fill="#F4EEDF"/>
+  <!-- base -->
+  <path d="M164 330h184c0 26-40 44-92 44s-92-18-92-44z" fill="url(#gBlue)"/>
+  <path d="M172 338h168" stroke="#F4EEDF" stroke-width="5"/>
+  <ellipse cx="256" cy="378" rx="58" ry="8" fill="#C98C5E"/>
+  <!-- small lantern glow & sparkles -->
+  <path d="m104 150 8 16 16 8-16 8-8 16-8-16-16-8 16-8z" fill="#DEB465"/>
+  <path d="m412 190 6 12 12 6-12 6-6 12-6-12-12-6 12-6z" fill="#DEB465"/>
+  <rect x="120" y="436" width="272" height="14" rx="7" fill="#E2C7A0"/>
+</svg>

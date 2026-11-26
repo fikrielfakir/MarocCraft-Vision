@@ -1,0 +1,5 @@
+-r base.txt
+tensorflow>=2.17
+scikit-learn>=1.5
+# Optional experiments:
+# faiss-cpu>=1.8

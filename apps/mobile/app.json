@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "MarocCraft Vision",
+    "slug": "maroccraft-vision",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ma.maroccraft.vision"
+    },
+    "android": {
+      "package": "ma.maroccraft.vision",
+      "adaptiveIcon": {
+        "backgroundColor": "#FBF8F3",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "MarocCraft Vision utilise vos photos pour trouver des créations similaires.",
+          "cameraPermission": "MarocCraft Vision utilise l'appareil photo pour rechercher une création par image.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#FBF8F3"
+        }
+      ]
+    ],
+    "scheme": "maroccraft",
+    "backgroundColor": "#FBF7F1",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

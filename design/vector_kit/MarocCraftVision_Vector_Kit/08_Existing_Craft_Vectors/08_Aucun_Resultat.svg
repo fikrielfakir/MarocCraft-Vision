@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="MarocCraft Vision Aucun_Resultat"><defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3B46F"/><stop offset=".45" stop-color="#CA7138"/><stop offset="1" stop-color="#943E24"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFE5A2"/><stop offset=".45" stop-color="#D6A042"/><stop offset="1" stop-color="#AD7132"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1F7D67"/><stop offset=".5" stop-color="#075442"/><stop offset="1" stop-color="#063B34"/></linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DE9757"/><stop offset=".52" stop-color="#B76030"/><stop offset="1" stop-color="#8A3A24"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF9EB"/><stop offset="1" stop-color="#F0DAB7"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#FFF2A2"/><stop offset=".6" stop-color="#EAB257"/><stop offset="1" stop-color="#9C5F33"/></linearGradient>
+    <filter id="ds" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="15"/></filter>
+    </defs><ellipse cx="500" cy="840" rx="255" ry="30" opacity=".12" filter="url(#ds)"/>
+<path d="M278 737 C245 613 305 431 411 393 Q513 343 613 393 C715 432 774 606 740 737Z" fill="#EED8BA"/>
+<path d="M390 505 Q517 418 636 505 L653 714 Q510 759 370 714Z" fill="url(#cream)" stroke="#DAB782" stroke-width="13"/>
+<path d="M415 544 h185 M420 606 h175 M429 667 h160" stroke="#D7B783" stroke-width="11" opacity=".7"/>
+<path d="M470 403 V343 H556 V403" fill="url(#clay)" stroke="#B98047" stroke-width="9"/>
+<ellipse cx="513" cy="344" rx="49" ry="12" fill="#E0A86B"/>
+<circle cx="623" cy="617" r="154" fill="none" stroke="url(#gold)" stroke-width="42"/>
+<circle cx="623" cy="617" r="114" fill="#F7F3E8" opacity=".4"/>
+<path d="M733 731 L854 852" stroke="#B77B3C" stroke-width="58" stroke-linecap="round"/>
+<path d="M745 736 L843 834" stroke="#F2D6A3" stroke-width="22" stroke-linecap="round" opacity=".7"/>
+<path d="M239 388 l-11 -34 -34 -11 34 -11 11 -34 11 34 34 11 -34 11z M794 311 l-12 -35 -35 -12 35 -12 12 -35 12 35 35 12 -35 12z" fill="#DAB477"/>
+</svg>
