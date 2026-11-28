@@ -30,14 +30,16 @@ class VisualSearchView(APIView):
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
         outcome = services.visual_search(
-            data["image"], model_version=data["model"], top_k=data["top_k"], filters=serializer.filters(),
-            user=request.user, query_text=data.get("q", ""),
+            data.get("image"), model_version=data["model"], top_k=data["top_k"], filters=serializer.filters(),
+            user=request.user, query_text=(data.get("q") or "").strip(),
         )
         context = {"request": request, "favorite_ids": favorite_ids_for(request)}
         model = outcome["model"]
         return Response({
-            "query_id": str(outcome["query"].id),
-            "model": {"name": model.name, "version": model.version},
+            "query_id": str(outcome["query"].id) if outcome["query"] else None,
+            "mode": outcome["mode"],
+            "reason": outcome["reason"],
+            "model": {"name": model.name, "version": model.version} if model else None,
             "search": {
                 "returned_count": len(outcome["ranked"]),
                 "top_k": data["top_k"],
@@ -46,16 +48,22 @@ class VisualSearchView(APIView):
                 "filters": serializer.filters(),
             },
             "analysis": outcome["analysis"],
-            "results": [
-                {
-                    "rank": rank,
-                    "product": ProductListSerializer(item.product, context=context).data,
-                    "visual_similarity": round(item.score, 4),
-                    "matched_image_id": item.matched_image_id,
-                }
-                for rank, item in enumerate(outcome["ranked"], start=1)
-            ],
+            "results": _rows(outcome["ranked"], context),
+            # Closest products when nothing passed the threshold (reason = no_relevant_result); empty otherwise.
+            "nearest": _rows(outcome.get("nearest", []), context),
         }, status=status.HTTP_200_OK)
+
+
+def _rows(ranked, context) -> list[dict]:
+    return [
+        {
+            "rank": rank,
+            "product": ProductListSerializer(item.product, context=context).data,
+            "visual_similarity": round(item.score, 4) if item.score is not None else None,
+            "matched_image_id": item.matched_image_id,
+        }
+        for rank, item in enumerate(ranked, start=1)
+    ]
 
 
 @api_view(["GET"])

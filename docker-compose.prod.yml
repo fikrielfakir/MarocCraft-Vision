@@ -1,0 +1,83 @@
+# Production stack: Caddy (HTTPS) -> gunicorn API, Celery worker, PostgreSQL + pgvector, Redis.
+#   cp .env.prod.example .env.prod   # fill in the secrets and your domain
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+# Needs a host with >= 2 vCPU / 4 GB RAM (TensorFlow models in memory).
+services:
+  api:
+    build:
+      context: apps/backend
+      args:
+        WITH_TRANSFORMERS: ${WITH_TRANSFORMERS:-0}
+    env_file: .env.prod
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      CBIR_WARMUP: "true"
+    volumes:
+      - data:/data
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 3g }
+
+  worker:
+    build:
+      context: apps/backend
+      args:
+        WITH_TRANSFORMERS: ${WITH_TRANSFORMERS:-0}
+    command: celery -A config worker -l info --concurrency 1
+    healthcheck:
+      disable: true      # the image's HTTP healthcheck is for the API, not the Celery worker
+    env_file: .env.prod
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      RUN_MIGRATIONS: "false"
+      SEED_DEMO: "false"
+    volumes:
+      - data:/data
+    depends_on: [api]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 3g }
+
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443", "443:443/udp"]   # 443/udp = HTTP/3
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - data:/data/app:ro          # media served directly by Caddy
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  data:
+  pgdata:
+  caddy_data:
+  caddy_config:

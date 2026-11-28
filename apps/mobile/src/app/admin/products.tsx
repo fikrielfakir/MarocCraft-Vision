@@ -42,7 +42,7 @@ export default function AdminProducts() {
       <View style={styles.row}>
         <Pressable accessibilityRole="button" accessibilityLabel={p.name} onPress={() => router.push(`/products/${p.id}`)}
           style={styles.rowMain}>
-          <View style={styles.thumb}>{p.image_url ? <Image source={{ uri: p.image_url }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}</View>
+          <View style={styles.thumb}>{p.image_url ? <Image source={{ uri: p.thumbnail_url ?? p.image_url }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}</View>
           <View style={{ flex: 1, gap: 4 }}>
             <Text style={styles.name} numberOfLines={1}>{p.name}</Text>
             <Text style={styles.small} numberOfLines={1}>{p.category.name} · {formatMAD(p.price_mad)}</Text>

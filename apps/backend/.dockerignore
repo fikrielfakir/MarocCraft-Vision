@@ -1,0 +1,10 @@
+.venv/
+.wheels/
+media/
+var/
+.test-media/
+db.sqlite3
+.env
+__pycache__/
+*.pyc
+.pytest_cache/

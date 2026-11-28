@@ -11,5 +11,6 @@ CELERY_RESULT_BACKEND = None
 # Tests use the lightweight NumPy colour-histogram extractor so they never
 # download CNN weights. CNN extractors have their own opt-in tests.
 CBIR = {**CBIR, "DEFAULT_MODEL": "color_hist_v1", "INDEXED_MODELS": ["color_hist_v1"],  # noqa: F405
-        "SEARCH_BACKEND": "numpy", "MIN_SIMILARITY": 0.0}
+        "SEARCH_BACKEND": "numpy", "MIN_SIMILARITY": 0.0,
+        "MIN_SIMILARITY_BY_MODEL": {}}
 REST_FRAMEWORK = {**REST_FRAMEWORK, "DEFAULT_THROTTLE_RATES": {"visual_search": "1000/min", "auth": "1000/min"}}  # noqa: F405

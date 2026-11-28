@@ -1,4 +1,5 @@
 import hashlib
+import io
 import uuid
 from pathlib import Path
 
@@ -43,6 +44,9 @@ class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
     name = models.CharField(max_length=160)
     slug = models.SlugField(max_length=180, unique=True)
+    subcategory = models.CharField(max_length=80, blank=True, db_index=True,
+                                   help_text="Type précis (tagine, assiette, tapis…) — vérité terrain P@K")
+    brand = models.CharField("marque / atelier", max_length=120, blank=True, db_index=True)
     description = models.TextField(blank=True)
     price_mad = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.PositiveIntegerField(default=1)
@@ -96,6 +100,7 @@ class ProductImage(models.Model):
 
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(upload_to=product_image_path)
+    thumbnail = models.ImageField(upload_to="products/thumbs/", blank=True)
     checksum = models.CharField(max_length=64, blank=True, db_index=True)
     is_primary = models.BooleanField(default=False)
     position = models.PositiveSmallIntegerField(default=0)
@@ -109,6 +114,37 @@ class ProductImage(models.Model):
 
     def __str__(self) -> str:
         return f"Image {self.pk} — {self.product}"
+
+    def save(self, *args, **kwargs):
+        if self.image and not self.thumbnail:
+            self.make_thumbnail()
+        super().save(*args, **kwargs)
+
+    def make_thumbnail(self) -> None:
+        """300 px JPEG used by grids (cahier EF-B21); full image kept for detail view and indexing."""
+        from django.conf import settings
+        from django.core.files.base import ContentFile
+        from PIL import Image as PILImage, ImageOps
+
+        size = settings.CBIR["THUMBNAIL_SIZE"]
+        self.image.open("rb")
+        try:
+            with PILImage.open(self.image) as im:
+                im = ImageOps.exif_transpose(im)
+                if im.mode in ("RGBA", "LA", "P"):
+                    im = im.convert("RGBA")
+                    background = PILImage.new("RGB", im.size, (255, 255, 255))
+                    background.paste(im, mask=im.split()[-1])
+                    im = background
+                else:
+                    im = im.convert("RGB")
+                im.thumbnail((size, size), PILImage.Resampling.LANCZOS)
+                buffer = io.BytesIO()
+                im.save(buffer, "JPEG", quality=82, optimize=True)
+        finally:
+            self.image.seek(0)
+        name = Path(self.image.name).stem
+        self.thumbnail.save(f"{name}_{size}.jpg", ContentFile(buffer.getvalue()), save=False)
 
     def compute_checksum(self) -> str:
         digest = hashlib.sha256()

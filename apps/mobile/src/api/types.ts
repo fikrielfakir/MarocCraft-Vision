@@ -16,15 +16,18 @@ export interface ArtisanDetail extends Artisan {
   biography: string; years_experience: number; contact_email: string; contact_phone: string; products: Product[];
 }
 
-export interface ProductImage { id: number; url: string; is_primary: boolean; position: number; index_status: string }
+export interface ProductImage {
+  id: number; url: string; thumbnail_url?: string; is_primary: boolean; position: number; index_status: string;
+}
 
 export interface Product {
   id: number; name: string; slug: string; category: CategoryMini; artisan: ArtisanMini | null;
-  price_mad: string; region: string; image_url: string | null; is_favorite: boolean; tags: string[];
+  subcategory: string; brand: string; stock: number;
+  price_mad: string; region: string; image_url: string | null; thumbnail_url: string | null; is_favorite: boolean; tags: string[];
 }
 
 export interface ProductDetail extends Product {
-  description: string; materials: string; stock: number; images: ProductImage[]; status: string; created_at: string;
+  description: string; materials: string; images: ProductImage[]; status: string; created_at: string;
 }
 
 export interface Paginated<T> { count: number; next: string | null; previous: string | null; results: T[] }
@@ -38,19 +41,30 @@ export interface Facets {
   categories: { category_id: number; category__name: string; count: number }[];
   regions: { region: string; count: number }[];
   price: { min: string | null; max: string | null };
+  brands: { brand: string; count: number }[];
+  subcategories: { subcategory: string; count: number }[];
+  in_stock: number;
 }
 
-export interface SearchFilters { category?: string; price_max?: string; region?: string }
+export interface SearchFilters {
+  category?: string; subcategory?: string; brand?: string; price_max?: string; region?: string; in_stock?: string;
+}
+
+export type SearchReason = 'no_relevant_result' | 'empty_catalog' | null;
 
 export interface VisualSearchResponse {
-  query_id: string;
-  model: { name: string; version: string };
+  query_id: string | null;
+  mode: 'visual' | 'text' | 'hybrid';
+  reason: SearchReason;
+  model: { name: string; version: string } | null;
   search: { returned_count: number; top_k: number; duration_ms: number; inference_ms: number; filters: SearchFilters };
   analysis: {
     predicted_category: { id: number; name: string; slug: string; confidence: number } | null;
     dominant_colors: string[];
-  };
-  results: { rank: number; product: Product; visual_similarity: number; matched_image_id: number }[];
+  } | null;
+  results: SearchHit[];
+  /** Closest products when nothing passed the similarity threshold (reason = no_relevant_result). */
+  nearest?: SearchHit[];
 }
 
 export interface AIModelInfo {
@@ -93,3 +107,5 @@ export interface FormOptions {
 export interface AdminProduct extends ProductDetail { is_featured: boolean }
 
 export interface ApiErrorBody { error: { code: string; message: string; details: Record<string, unknown> } }
+
+export interface SearchHit { rank: number; product: Product; visual_similarity: number | null; matched_image_id: number | null }

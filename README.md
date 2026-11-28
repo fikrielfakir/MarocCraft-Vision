@@ -9,10 +9,19 @@ apps/
   backend/     Django REST Framework + moteur CBIR (TensorFlow/Keras, NumPy)
   mobile/      React Native + Expo (SDK 58) + TypeScript + Expo Router
 ai-research/
-  reports/     Résultats d'évaluation générés (evaluation_v1.md / .json)
+  reports/     Résultats d'évaluation générés (evaluation_v1.md / .json, cas d'échec)
+  notebooks/   evaluation.ipynb — comparaison des modèles, robustesse, cas d'échec
+data/          catalog.csv (modèle), SOURCES.md, test_queries/ (jeu réel 60 + 10)
+docs/          DEPLOYMENT.md (serveur + EAS), AI_MODELS_AND_DATA.md (modèles, sources de données)
+deploy/        Caddyfile (HTTPS)
+scripts/       fetch_commons.py (photos libres Wikimedia avec licence)
 design/        Kit UI fourni (écrans de référence, vecteurs, illustrations)
-docker-compose.yml   PostgreSQL + pgvector et Redis (optionnels)
+docker-compose.yml        PostgreSQL + pgvector et Redis (développement)
+docker-compose.prod.yml   Production : Caddy + gunicorn + Celery + PostgreSQL + Redis
 ```
+
+**Déployer** : voir [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (Docker + HTTPS pour l'API, EAS pour l'APK).
+**Modèles et données** : voir [`docs/AI_MODELS_AND_DATA.md`](docs/AI_MODELS_AND_DATA.md).
 
 ## Démarrage rapide (Windows, sans Docker)
 
@@ -87,9 +96,12 @@ Résultats mesurés sur la machine de développement (CPU) — `ai-research/repo
 
 | Modèle | P@5 | R@10 | MRR | nDCG@10 | Latence moy. | P95 |
 |---|---|---|---|---|---|---|
-| MobileNetV2 | 0,488 | 0,897 | 1,000 | 0,942 | 212 ms | 255 ms |
-| ResNet50 | 0,456 | 0,890 | 0,995 | 0,930 | 532 ms | 1 142 ms |
-| Histogramme couleur | 0,336 | 0,773 | 0,812 | 0,766 | 11 ms | 12 ms |
+| MobileNetV2 (défaut) | 0,488 | 0,897 | 1,000 | 0,942 | 159 ms | 214 ms |
+| CLIP ViT-B/32 | 0,482 | 0,910 | 0,995 | 0,944 | 145 ms | 170 ms |
+| DINOv2 ViT-B/14 | 0,480 | 0,938 | 1,000 | 0,953 | 538 ms | 598 ms |
+| SigLIP ViT-B/16 | 0,472 | 0,920 | 1,000 | 0,948 | 390 ms | 455 ms |
+| ResNet50 (baseline du cahier) | 0,456 | 0,890 | 0,995 | 0,930 | 311 ms | 390 ms |
+| Histogramme couleur | 0,336 | 0,773 | 0,812 | 0,766 | 8 ms | 11 ms |
 
 **Limites à mentionner dans le rapport** : le catalogue de démonstration est petit (15 produits, 20 images) et
 composé d'**illustrations** du kit UI, pas de photographies. Les requêtes sont des variantes des images du catalogue :
@@ -101,7 +113,7 @@ représentative, ajoutez de vraies photos produits (avec droits d'usage) via l'�
 ## Tests
 
 ```bash
-cd apps/backend && .venv/Scripts/python -m pytest            # 38 tests (dont 2 « cnn » chargeant TensorFlow)
+cd apps/backend && .venv/Scripts/python -m pytest            # tous les tests (les tests « cnn » chargent TensorFlow)
 .venv/Scripts/python -m pytest -m "not cnn"                   # rapide, sans TensorFlow
 cd apps/mobile && npm run check                                # TypeScript strict + ESLint (eslint-config-expo)
 ```
@@ -114,9 +126,15 @@ envoi, polices Playfair Display + Inter embarquées, splash natif jusqu'à la re
 
 ## Écrans mobiles
 
-Splash, onboarding, Accueil, Recherche visuelle (photo / galerie, choix du modèle), Analyse (progression réelle
-d'envoi, catégorie prédite et couleurs dominantes renvoyées par le serveur), Résultats + filtres, Aucun résultat,
+Splash, onboarding, Accueil (recherche texte + caméra + galerie, découvertes aléatoires), **Scanner façon Google
+Lens** (caméra plein écran, cadre de visée, lampe, galerie, mode texte), **résultats Lens** (cadre de sélection
+ajustable qui relance la recherche sur la zone, feuille de résultats glissante, affinage par mot = recherche
+combinée, filtres catégorie / prix / type / marque / stock / région, états chargement / erreur / vide),
 Fiche produit (+ produits visuellement similaires), Explorer (recherche texte, tri, pagination), Artisans, Profil
 artisan, Favoris (locaux pour les invités, serveur une fois connecté), Connexion/inscription, Profil, Administration,
 Gestion des produits (statut d'indexation, réindexation), Nouveau produit (images indexées automatiquement),
-Laboratoire IA (métriques réelles, robustesse, lancement d'évaluations).
+Laboratoire IA (métriques réelles, robustesse, lancement d'évaluations), **Serveur** (adresse de l'API modifiable
+sans recompiler, test de connexion).
+
+Correspondance avec le cahier des charges et écarts assumés (domaine artisanat au lieu d'un catalogue généraliste,
+NumPy/FAISS/pgvector) : voir `docs/AI_MODELS_AND_DATA.md` et le rapport.

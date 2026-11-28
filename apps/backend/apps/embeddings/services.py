@@ -133,6 +133,11 @@ def queue_image_indexing(image: ProductImage, versions: list[str] | None = None)
 def index_images_batch(images: list[ProductImage], version: str, batch_size: int = 16, force: bool = False) -> int:
     """Synchronous batched indexing used by management commands (seed / rebuild)."""
     model = get_or_create_model(version)
+    # Vectors computed with a different preprocessing are not comparable with new queries: recompute all.
+    current_config = ModelRegistry.get(version).preprocessing_config
+    if model.preprocessing_config and model.preprocessing_config != current_config and not force:
+        logger.warning("%s: preprocessing changed since last indexing — recomputing every embedding.", version)
+        force = True
     if not force:
         done = set(ImageEmbedding.objects.filter(model=model).values_list("image_id", flat=True))
         images = [im for im in images if im.pk not in done]
@@ -192,6 +197,23 @@ class VectorStore:
         agg = ImageEmbedding.objects.filter(model__version=version).aggregate(n=Count("id"), last=Max("updated_at"))
         return agg["n"], agg["last"]
 
+    @staticmethod
+    def _backend() -> str:
+        backend = settings.CBIR["SEARCH_BACKEND"]
+        if backend == "faiss":
+            from ai_engine.backends.numpy_index import faiss_available
+            if not faiss_available():
+                logger.warning("CBIR_SEARCH_BACKEND=faiss but faiss-cpu is not installed: using NumPy.")
+                return "numpy"
+        return backend
+
+    @staticmethod
+    def _index_paths(version: str):
+        from pathlib import Path
+
+        folder = Path(settings.CBIR["INDEX_DIR"])
+        return folder / f"index_{version}.faiss", folder / f"index_{version}.json"
+
     @classmethod
     def snapshot(cls, version: str) -> _Snapshot:
         stamp = cls._stamp(version)
@@ -201,13 +223,37 @@ class VectorStore:
         rows = list(ImageEmbedding.objects.filter(model__version=version)
                     .values_list("image_id", "image__product_id", "vector"))
         keys = [r[0] for r in rows]
-        matrix = (np.stack([np.frombuffer(bytes(r[2]), dtype=np.float32) for r in rows])
-                  if rows else np.zeros((0, 1), np.float32))
-        index_cls = NumpyIndex
-        if settings.CBIR["SEARCH_BACKEND"] == "faiss":  # pragma: no cover - optional
+        mapping = {r[0]: r[1] for r in rows}
+        stamp_key = [stamp[0], stamp[1].isoformat() if stamp[1] else None]
+
+        if cls._backend() == "faiss":
+            import json
+
             from ai_engine.backends.numpy_index import FaissIndex
-            index_cls = FaissIndex
-        snap = _Snapshot(stamp, index_cls(keys, matrix), {r[0]: r[1] for r in rows})
+
+            index_path, meta_path = cls._index_paths(version)
+            index = None
+            if index_path.exists() and meta_path.exists():
+                try:
+                    if json.loads(meta_path.read_text())["stamp"] == stamp_key:
+                        index = FaissIndex.load(index_path, keys)  # saved index is up to date: load it
+                except (ValueError, KeyError, RuntimeError) as exc:
+                    logger.warning("Ignoring unreadable FAISS index %s: %s", index_path, exc)
+            if index is None:
+                matrix = (np.stack([np.frombuffer(bytes(r[2]), dtype=np.float32) for r in rows])
+                          if rows else np.zeros((0, 1), np.float32))
+                index = FaissIndex(keys, matrix)
+                try:
+                    index_path.parent.mkdir(parents=True, exist_ok=True)
+                    index.save(index_path)
+                    meta_path.write_text(json.dumps({"stamp": stamp_key, "model": version, "count": len(keys)}))
+                except OSError as exc:  # read-only filesystem: keep the in-memory index
+                    logger.warning("Could not save FAISS index: %s", exc)
+            snap = _Snapshot(stamp, index, mapping)
+        else:
+            matrix = (np.stack([np.frombuffer(bytes(r[2]), dtype=np.float32) for r in rows])
+                      if rows else np.zeros((0, 1), np.float32))
+            snap = _Snapshot(stamp, NumpyIndex(keys, matrix), mapping)
         with cls._lock:
             cls._snapshots[version] = snap
         return snap
@@ -226,3 +272,24 @@ class VectorStore:
 
 def database_is_postgres() -> bool:
     return connection.vendor == "postgresql"
+
+
+def warmup(versions: list[str] | None = None) -> dict:
+    """Load model weights and the catalog index before the first request (first search < 3 s)."""
+    import time
+
+    report = {}
+    for version in versions or [settings.CBIR["DEFAULT_MODEL"]]:
+        t0 = time.perf_counter()
+        try:
+            extractor = ModelRegistry.get(version)
+            from PIL import Image
+
+            extractor.extract(Image.new("RGB", (64, 64), (200, 180, 150)))  # builds the graph / kernels
+            size = len(VectorStore.snapshot(version).index)
+            report[version] = {"ok": True, "indexed": size, "seconds": round(time.perf_counter() - t0, 2)}
+        except Exception as exc:  # never prevent the server from starting
+            logger.exception("Warm-up failed for %s", version)
+            report[version] = {"ok": False, "error": str(exc)}
+    logger.info("CBIR warm-up: %s", report)
+    return report

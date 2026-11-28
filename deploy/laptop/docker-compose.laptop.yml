@@ -1,0 +1,26 @@
+# Override: run the production stack on a Windows/macOS laptop (Docker Desktop) and publish it with a
+# Cloudflare Tunnel — no router port forwarding, no public IP needed. Used by deploy/laptop/start.ps1.
+#   profile "tunnel": named tunnel -> your own domain (CLOUDFLARE_TUNNEL_TOKEN in .env.prod)
+#   profile "quick" : temporary https://<random>.trycloudflare.com address (no Cloudflare account)
+services:
+  caddy:
+    ports: !override
+      - "8080:80"            # LAN access: http://<laptop-IP>:8080
+    volumes:
+      - ./deploy/laptop/Caddyfile:/etc/caddy/Caddyfile:ro
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on: [caddy]
+    restart: unless-stopped
+    profiles: ["tunnel"]
+
+  quicktunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://caddy:80
+    depends_on: [caddy]
+    restart: unless-stopped
+    profiles: ["quick"]

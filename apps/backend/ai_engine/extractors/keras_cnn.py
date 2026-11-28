@@ -74,3 +74,50 @@ class ResNet50Extractor(KerasCNNExtractor):
     embedding_dimension = 2048
     application = "ResNet50"
     module = "resnet50"
+
+
+# --- Fine-tuned on Moroccan craft photos (ai-research/training/finetune_cnn.py) -------------------------------
+
+def finetuned_dir():
+    from pathlib import Path
+    return Path(os.environ.get("CBIR_FINETUNED_DIR", Path(__file__).resolve().parents[2] / "var" / "models"))
+
+
+class FineTunedCNNExtractor(KerasCNNExtractor):
+    """ImageNet backbone fine-tuned by metric learning on craft photos (L2-normalised embedding)."""
+
+    embedding_dimension = 0  # read from the saved model
+
+    def __init__(self) -> None:  # noqa: D107 - loads a saved Keras model instead of keras.applications
+        tf = _tensorflow()
+        path = finetuned_dir() / f"{self.version}.keras"
+        if not path.exists():
+            raise ModelUnavailable(f"{self.name} : poids introuvables ({path}). Lancez ai-research/training/finetune_cnn.py.")
+        import hashlib
+        self._weights_sha = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+        with _tf_lock:
+            try:
+                self._model = tf.keras.models.load_model(path, compile=False)
+            except Exception as exc:
+                raise ModelUnavailable(f"Impossible de charger {self.name} : {exc}") from exc
+        self._preprocess_input = getattr(tf.keras.applications, self.module).preprocess_input
+        self.embedding_dimension = int(self._model.output_shape[-1])  # 256 (projection) or backbone width
+
+    @property
+    def preprocessing_config(self) -> dict:
+        # the weights hash is part of the config, so re-training triggers a re-index of the catalog
+        return {**super().preprocessing_config, "weights": f"finetuned:{self._weights_sha}", "pooling": f"finetuned_{self.embedding_dimension}"}
+
+
+class MobileNetV2FineTunedExtractor(FineTunedCNNExtractor):
+    name = "MobileNetV2 affiné"
+    version = "mobilenet_v2_ft_v1"
+    application = "MobileNetV2"
+    module = "mobilenet_v2"
+
+
+class ResNet50FineTunedExtractor(FineTunedCNNExtractor):
+    name = "ResNet50 affiné"
+    version = "resnet50_ft_v1"
+    application = "ResNet50"
+    module = "resnet50"

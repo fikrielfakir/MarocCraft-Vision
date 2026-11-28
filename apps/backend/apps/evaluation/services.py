@@ -112,7 +112,8 @@ def run_evaluation(run: EvaluationRun) -> EvaluationRun:
                 query.image.close()
             t0 = time.perf_counter()
             vector = extractor.extract(pil)
-            ranked = [r.product.pk for r in rank_products(version, vector, top_k=K_RECALL, min_similarity=-1.0)]
+            ranked_items = rank_products(version, vector, top_k=K_RECALL, min_similarity=-1.0)
+            ranked = [r.product.pk for r in ranked_items]
             latency = (time.perf_counter() - t0) * 1000
             rows.append({
                 "perturbation": query.perturbation,
@@ -121,6 +122,11 @@ def run_evaluation(run: EvaluationRun) -> EvaluationRun:
                 "rr": metrics.reciprocal_rank(ranked, exact),
                 "ndcg": metrics.ndcg_at_k(ranked, grades, K_NDCG),
                 "latency_ms": latency,
+                # kept for failure analysis (report / notebook)
+                "query_id": query.pk, "query_image": query.image.name, "expected": query.product.name,
+                "expected_category": query.product.category.name,
+                "top3": [{"name": r.product.name, "category": r.product.category.name, "score": round(r.score, 3)}
+                         for r in ranked_items[:3]],
             })
         by_perturbation = defaultdict(list)
         for row in rows:
@@ -130,7 +136,11 @@ def run_evaluation(run: EvaluationRun) -> EvaluationRun:
         run.breakdown = {name: _summarise(items) for name, items in sorted(by_perturbation.items())}
         run.query_count = len(rows)
         run.backend = settings.CBIR["SEARCH_BACKEND"]
+        # Worst queries first: missed the exact product (low reciprocal rank), then low P@5.
+        failures = sorted(rows, key=lambda r: (r["rr"], r["p5"]))[:10]
         run.config = {
+            "failures": [{k: f[k] for k in ("query_id", "query_image", "perturbation", "expected", "expected_category",
+                                              "rr", "p5", "top3")} for f in failures],
             "model_version": version,
             "embedding_dimension": extractor.embedding_dimension,
             "preprocessing": extractor.preprocessing_config,

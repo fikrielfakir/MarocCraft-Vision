@@ -29,9 +29,9 @@ const PAGE_SIZE = 12;
 
 export default function Explore() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ category?: string }>();
+  const params = useLocalSearchParams<{ category?: string; q?: string }>();
   const r = useResponsive();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(params.q ?? '');
   const [debounced, setDebounced] = useState('');
   const [filters, setFilters] = useState<SearchFilters>({ category: params.category });
   const [ordering, setOrdering] = useState<Ordering>('recent');
@@ -45,6 +45,12 @@ export default function Explore() {
     setLastParam(params.category);
     setFilters((f) => ({ ...f, category: params.category }));
   }
+  // A text search started from Home or the scanner's "Texte" mode arrives as ?q=.
+  const [lastQ, setLastQ] = useState(params.q);
+  if (params.q !== lastQ) {
+    setLastQ(params.q);
+    setQuery(params.q ?? '');
+  }
   useEffect(() => { const t = setTimeout(() => setDebounced(query.trim()), 300); return () => clearTimeout(t); }, [query]);
 
   const categories = useQuery({ queryKey: ['categories'], queryFn: Api.categories });
@@ -55,6 +61,7 @@ export default function Explore() {
       page: pageParam, page_size: PAGE_SIZE, search: debounced || undefined,
       ordering: ordering === 'recent' ? undefined : ordering,
       category: filters.category, price_max: filters.price_max, region: filters.region,
+      subcategory: filters.subcategory, brand: filters.brand, in_stock: filters.in_stock,
     }),
     getNextPageParam: (last, pages) => (last.next ? pages.length + 1 : undefined),
     placeholderData: keepPreviousData, // keep the grid visible while typing / filtering
@@ -63,7 +70,7 @@ export default function Explore() {
   const items = products.data?.pages.flatMap((p) => p.results) ?? [];
   const total = products.data?.pages[0]?.count ?? 0;
   const singleCategory = filters.category && !filters.category.includes(',') ? filters.category : undefined;
-  const activeFilters = [filters.price_max, filters.region].filter(Boolean).length;
+  const activeFilters = [filters.price_max, filters.region, filters.subcategory, filters.brand, filters.in_stock].filter(Boolean).length;
   const half = r.gap / 2;
 
   const header = (
@@ -118,7 +125,7 @@ export default function Explore() {
         ListHeaderComponent={header}
         renderItem={({ item: p }) => (
           <View style={{ padding: half }}>
-            <ProductCard name={p.name} price={p.price_mad} imageUrl={p.image_url} subtitle={p.category.name}
+            <ProductCard name={p.name} price={p.price_mad} imageUrl={p.thumbnail_url ?? p.image_url} subtitle={p.brand || p.category.name}
               onPress={() => router.push(`/products/${p.id}`)}
               favorite={fav.isFavorite(p.id, p.is_favorite)} onToggleFavorite={() => fav.toggle(p.id, fav.isFavorite(p.id, p.is_favorite))} />
           </View>

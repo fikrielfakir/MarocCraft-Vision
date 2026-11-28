@@ -16,7 +16,7 @@ import numpy as np
 from django.conf import settings
 from PIL import Image
 
-from ai_engine.errors import ImageTooLarge, ModelUnavailable
+from ai_engine.errors import ImageTooLarge
 from ai_engine.preprocessing import load_image
 from ai_engine.registry import ModelRegistry
 from apps.catalog.filters import ProductFilter
@@ -33,8 +33,8 @@ CANDIDATE_MULTIPLIER = 4
 @dataclass
 class RankedProduct:
     product: Product
-    score: float
-    matched_image_id: int
+    score: float | None
+    matched_image_id: int | None
 
 
 def filtered_products(filters: dict):
@@ -47,6 +47,7 @@ def filtered_products(filters: dict):
         from django.db.models import Q
 
         qs = qs.filter(Q(name__icontains=text) | Q(description__icontains=text) | Q(category__name__icontains=text)
+                       | Q(subcategory__icontains=text) | Q(brand__icontains=text)
                        | Q(materials__icontains=text) | Q(artisan__name__icontains=text))
     return qs
 
@@ -67,7 +68,10 @@ def rank_products(model_version: str, query: np.ndarray, top_k: int, filters: di
         if product_id not in best or hit.score > best[product_id][0]:
             best[product_id] = (hit.score, hit.key)
 
-    threshold = settings.CBIR["MIN_SIMILARITY"] if min_similarity is None else min_similarity
+    if min_similarity is None:
+        threshold = settings.CBIR.get("MIN_SIMILARITY_BY_MODEL", {}).get(model_version, settings.CBIR["MIN_SIMILARITY"])
+    else:
+        threshold = min_similarity
     ordered = sorted(((pid, s, img) for pid, (s, img) in best.items() if s >= threshold), key=lambda t: -t[1])[:top_k]
     products = products_qs.in_bulk([pid for pid, _, _ in ordered])
     return [RankedProduct(products[pid], score, img) for pid, score, img in ordered if pid in products]
@@ -103,9 +107,34 @@ def _predict_category(ranked: list[RankedProduct], k: int = 5) -> dict | None:
     return {"id": category.pk, "name": category.name, "slug": category.slug, "confidence": round(weight / total, 3)}
 
 
-def visual_search(uploaded_file, model_version: str | None = None, top_k: int = 20, filters: dict | None = None,
+REASON_NO_RELEVANT = "no_relevant_result"
+REASON_EMPTY_CATALOG = "empty_catalog"
+NEAREST_COUNT = 6
+
+
+def _text_search(query_text: str, top_k: int, filters: dict, user, started: float) -> dict:
+    products = list(filtered_products({**filters, "q": query_text})[:top_k])
+    latency_ms = int((time.perf_counter() - started) * 1000)
+    log = SearchQuery.objects.create(
+        user=user if user and user.is_authenticated else None, kind=SearchQuery.Kind.TEXT,
+        query_text=query_text[:200], filters=filters, top_k=top_k, returned_count=len(products), latency_ms=latency_ms,
+    )
+    ranked = [RankedProduct(p, None, None) for p in products]
+    return {"query": log, "model": None, "mode": "text", "ranked": ranked, "analysis": None, "inference_ms": 0,
+            "latency_ms": latency_ms, "reason": None if ranked else REASON_NO_RELEVANT}
+
+
+def visual_search(uploaded_file, model_version: str | None = None, top_k: int | None = None, filters: dict | None = None,
                   user=None, query_text: str = "") -> dict:
+    """Visual, text-only or combined search. Returns ranked products and a `reason` when the list is empty."""
     started = time.perf_counter()
+    top_k = top_k or settings.CBIR["DEFAULT_TOP_K"]
+    filters = {k: v for k, v in (filters or {}).items() if k != "q"}
+    if uploaded_file is None:
+        return _text_search(query_text, top_k, filters, user, started)
+    if query_text:
+        filters["q"] = query_text
+
     model_version = model_version or settings.CBIR["DEFAULT_MODEL"]
     max_bytes = settings.CBIR["MAX_UPLOAD_MB"] * 1024 * 1024
     if uploaded_file.size > max_bytes:
@@ -114,7 +143,10 @@ def visual_search(uploaded_file, model_version: str | None = None, top_k: int = 
     image = load_image(uploaded_file.read(), settings.CBIR["MAX_IMAGE_PIXELS"])
     model = get_or_create_model(model_version)
     if not ImageEmbedding.objects.filter(model=model).exists():
-        raise ModelUnavailable(f"Le catalogue n'est pas encore indexé pour {model.name}.")
+        # Nothing indexed yet for this model: a normal, empty answer (cahier EF-B19), not a server error.
+        return {"query": None, "model": model, "mode": "hybrid" if query_text else "visual", "ranked": [],
+                "analysis": None, "inference_ms": 0, "latency_ms": int((time.perf_counter() - started) * 1000),
+                "reason": REASON_EMPTY_CATALOG}
     extractor = ModelRegistry.get(model_version)
 
     t0 = time.perf_counter()
@@ -122,6 +154,9 @@ def visual_search(uploaded_file, model_version: str | None = None, top_k: int = 
     inference_ms = int((time.perf_counter() - t0) * 1000)
 
     ranked = rank_products(model_version, query_vector, top_k, filters)
+    # Like Google Lens, never answer with a blank page: when nothing passes the similarity threshold, also return
+    # the closest products (clearly flagged as "nearest", not as matches).
+    nearest = [] if ranked else rank_products(model_version, query_vector, NEAREST_COUNT, filters, min_similarity=-1.0)
     prediction = _predict_category(ranked)
     latency_ms = int((time.perf_counter() - started) * 1000)
 
@@ -138,10 +173,13 @@ def visual_search(uploaded_file, model_version: str | None = None, top_k: int = 
     return {
         "query": log,
         "model": model,
+        "mode": "hybrid" if query_text else "visual",
         "ranked": ranked,
         "analysis": {"predicted_category": prediction, "dominant_colors": _dominant_colors(image)},
         "inference_ms": inference_ms,
         "latency_ms": latency_ms,
+        "reason": None if ranked else REASON_NO_RELEVANT,
+        "nearest": nearest,
     }
 
 

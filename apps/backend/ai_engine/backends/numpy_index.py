@@ -42,32 +42,59 @@ class NumpyIndex:
         return hits
 
 
-class FaissIndex:  # pragma: no cover - optional dependency
-    def __init__(self, keys: list[int], vectors: np.ndarray) -> None:
+def faiss_available() -> bool:
+    try:
+        import faiss  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+class FaissIndex:
+    """FAISS ``IndexIDMap(IndexFlatIP)``: exact inner product (= cosine on unit vectors) keyed by image id.
+
+    The cahier asks for this exact structure plus a saved ``.faiss`` file, loaded at startup.
+    """
+
+    def __init__(self, keys: list[int], vectors: np.ndarray, index=None) -> None:
         import faiss
 
         self.keys = np.asarray(keys, dtype=np.int64)
+        if index is not None:
+            self.index = index
+            return
         matrix = np.ascontiguousarray(vectors, dtype=np.float32).reshape(len(keys), -1)
-        self.index = faiss.IndexFlatIP(matrix.shape[1])
+        dim = matrix.shape[1] if len(keys) else 1
+        self.index = faiss.IndexIDMap(faiss.IndexFlatIP(dim))
         if len(keys):
-            self.index.add(matrix)
+            self.index.add_with_ids(matrix, self.keys)
 
     def __len__(self) -> int:
-        return len(self.keys)
+        return int(self.index.ntotal)
+
+    def save(self, path) -> None:
+        import faiss
+
+        faiss.write_index(self.index, str(path))
+
+    @classmethod
+    def load(cls, path, keys: list[int]) -> "FaissIndex":
+        import faiss
+
+        return cls(keys, np.zeros((0, 1), np.float32), index=faiss.read_index(str(path)))
 
     def search(self, query: np.ndarray, top_k: int, allowed: set[int] | None = None) -> list[Hit]:
-        if not len(self.keys):
+        total = len(self)
+        if not total:
             return []
-        k = len(self.keys) if allowed is not None else min(top_k, len(self.keys))
-        scores, idx = self.index.search(np.asarray(query, np.float32)[None, :], k)
+        # With a filter, search the whole index and keep allowed ids (exact, catalog-sized).
+        k = total if allowed is not None else min(top_k, total)
+        scores, ids = self.index.search(np.asarray(query, np.float32)[None, :], k)
         hits: list[Hit] = []
-        for score, i in zip(scores[0], idx[0]):
-            if i < 0:
+        for score, key in zip(scores[0], ids[0]):
+            if key < 0 or (allowed is not None and int(key) not in allowed):
                 continue
-            key = int(self.keys[i])
-            if allowed is not None and key not in allowed:
-                continue
-            hits.append(Hit(key, float(score)))
+            hits.append(Hit(int(key), float(score)))
             if len(hits) >= top_k:
                 break
         return hits

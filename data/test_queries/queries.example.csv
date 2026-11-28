@@ -1,0 +1,4 @@
+query_file,expected_product_sku,expected_subcategory,kind
+phone_001.jpg,POT-001,tagine,phone
+held_001.jpg,TAP-014,tapis,held_out
+ooc_001.jpg,,,out_of_catalog

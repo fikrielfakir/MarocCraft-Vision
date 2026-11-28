@@ -98,9 +98,14 @@ class Command(BaseCommand):
                     "price_mad": Decimal(row["price"]), "region": row["region"], "materials": row["materials"],
                     "description": row["description"], "tags": row["tags"], "is_featured": row["featured"],
                     "status": Product.Status.PUBLISHED, "stock": 3,
+                    "subcategory": row.get("subcategory", ""), "brand": row.get("brand", ""),
                 },
             )
             if not created:
+                # Keep older databases in sync with fields added later (subcategory, brand).
+                updates = {k: row.get(k, "") for k in ("subcategory", "brand") if getattr(product, k) != row.get(k, "")}
+                if updates:
+                    Product.objects.filter(pk=product.pk).update(**updates)
                 continue
             created_count += 1
             for position, filename in enumerate(row["images"]):

@@ -43,7 +43,8 @@ class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
 
 class ProductViewSet(FavoriteContextMixin, viewsets.ReadOnlyModelViewSet):
     filterset_class = ProductFilter
-    search_fields = ["name", "description", "materials", "category__name", "artisan__name", "region"]
+    search_fields = ["name", "description", "materials", "category__name", "subcategory", "brand", "artisan__name",
+                     "region"]
     ordering_fields = ["price_mad", "created_at", "name"]
 
     def get_queryset(self):
@@ -53,16 +54,51 @@ class ProductViewSet(FavoriteContextMixin, viewsets.ReadOnlyModelViewSet):
         return ProductDetailSerializer if self.action == "retrieve" else ProductListSerializer
 
     @action(detail=False, methods=["get"])
+    def random(self, request):
+        """GET /products/random/?n=12 — random picks balanced across categories (cahier EF-M02 / EF-B20).
+
+        Products are drawn round-robin from shuffled per-category lists, so at least min(4, #categories)
+        categories are represented; every call (pull-to-refresh) returns a new selection.
+        """
+        import random as _random
+
+        try:
+            n = max(1, min(int(request.query_params.get("n", 12)), 48))
+        except ValueError:
+            n = 12
+        rng = _random.Random(request.query_params.get("seed"))
+        by_category: dict[int, list] = {}
+        for product in self.get_queryset():
+            by_category.setdefault(product.category_id, []).append(product)
+        pools = list(by_category.values())
+        for pool in pools:
+            rng.shuffle(pool)
+        rng.shuffle(pools)
+        picked = []
+        while len(picked) < n and any(pools):
+            for pool in pools:
+                if pool and len(picked) < n:
+                    picked.append(pool.pop())
+        return Response({"count": len(picked), "categories": len({p.category_id for p in picked}),
+                         "results": ProductListSerializer(picked, many=True, context=self.get_serializer_context()).data})
+
+    @action(detail=False, methods=["get"])
     def facets(self, request):
         """Counts used by the filter sheet (categories, regions, price range)."""
         qs = self.filter_queryset(self.get_queryset())
         price = qs.aggregate(min=Min("price_mad"), max=Max("price_mad"))
+        brands = list(qs.exclude(brand="").values("brand").annotate(count=Count("id")).order_by("-count"))
+        subcategories = list(qs.exclude(subcategory="").values("subcategory").annotate(count=Count("id")).order_by("-count"))
+        in_stock = qs.filter(stock__gt=0).count()
         return Response({
             "count": qs.count(),
             "categories": list(qs.values("category_id", "category__name").annotate(count=Count("id"))
                                .order_by("-count")),
             "regions": list(qs.exclude(region="").values("region").annotate(count=Count("id")).order_by("-count")),
             "price": price,
+            "brands": brands,
+            "subcategories": subcategories,
+            "in_stock": in_stock,
         })
 
     @action(detail=True, methods=["get"])

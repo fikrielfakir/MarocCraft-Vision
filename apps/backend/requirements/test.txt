@@ -1,0 +1,5 @@
+# Lightweight test environment (CI): no TensorFlow / PyTorch; CNN tests are marked `cnn` and skipped.
+-r base.txt
+faiss-cpu>=1.8
+pytest>=8
+pytest-django>=4.8

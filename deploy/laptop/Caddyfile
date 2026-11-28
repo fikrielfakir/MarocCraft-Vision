@@ -1,0 +1,31 @@
+# Laptop server: plain HTTP inside Docker. HTTPS is done by Cloudflare (tunnel), so Caddy only routes.
+# Reachable on the LAN at http://<laptop-IP>:8080 and through the tunnel at https://<your domain>.
+{
+	servers {
+		# cloudflared runs in the same Docker network: trust its X-Forwarded-Proto: https
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	encode zstd gzip
+
+	handle_path /media/* {
+		root * /data/app/media
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	handle {
+		reverse_proxy api:8000
+	}
+
+	request_body {
+		max_size 6MB
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		-Server
+	}
+}

@@ -10,10 +10,16 @@ class ProductFilter(django_filters.FilterSet):
     region = django_filters.CharFilter(field_name="region", lookup_expr="iexact")
     artisan = django_filters.NumberFilter(field_name="artisan_id")
     ids = django_filters.CharFilter(method="filter_ids", help_text="Comma separated product ids")
+    subcategory = django_filters.CharFilter(field_name="subcategory", lookup_expr="iexact")
+    brand = django_filters.CharFilter(field_name="brand", lookup_expr="iexact")
+    in_stock = django_filters.BooleanFilter(method="filter_in_stock")
 
     class Meta:
         model = Product
-        fields = ["category", "price_min", "price_max", "region", "artisan", "ids"]
+        fields = ["category", "subcategory", "brand", "price_min", "price_max", "region", "artisan", "in_stock", "ids"]
+
+    def filter_in_stock(self, queryset, name, value):
+        return queryset.filter(stock__gt=0) if value else queryset
 
     def filter_ids(self, queryset, name, value):
         ids = [int(v) for v in value.split(",") if v.strip().isdigit()][:100]

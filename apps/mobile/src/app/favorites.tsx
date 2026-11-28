@@ -43,7 +43,7 @@ export default function Favorites() {
         <>
           <Text style={styles.count}>Créations ({items.length})</Text>
           <Grid data={items} keyExtractor={(p) => p.id} renderItem={(p) => (
-            <ProductCard name={p.name} price={p.price_mad} imageUrl={p.image_url} subtitle={p.category.name}
+            <ProductCard name={p.name} price={p.price_mad} imageUrl={p.thumbnail_url ?? p.image_url} subtitle={p.category.name}
               onPress={() => router.push(`/products/${p.id}`)} favorite onToggleFavorite={() => fav.toggle(p.id, true)} />
           )} />
           <View style={styles.collection}>
