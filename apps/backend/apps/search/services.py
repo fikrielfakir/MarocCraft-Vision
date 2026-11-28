@@ -68,7 +68,10 @@ def rank_products(model_version: str, query: np.ndarray, top_k: int, filters: di
         if product_id not in best or hit.score > best[product_id][0]:
             best[product_id] = (hit.score, hit.key)
 
-    threshold = settings.CBIR["MIN_SIMILARITY"] if min_similarity is None else min_similarity
+    if min_similarity is None:
+        threshold = settings.CBIR.get("MIN_SIMILARITY_BY_MODEL", {}).get(model_version, settings.CBIR["MIN_SIMILARITY"])
+    else:
+        threshold = min_similarity
     ordered = sorted(((pid, s, img) for pid, (s, img) in best.items() if s >= threshold), key=lambda t: -t[1])[:top_k]
     products = products_qs.in_bulk([pid for pid, _, _ in ordered])
     return [RankedProduct(products[pid], score, img) for pid, score, img in ordered if pid in products]
@@ -106,6 +109,7 @@ def _predict_category(ranked: list[RankedProduct], k: int = 5) -> dict | None:
 
 REASON_NO_RELEVANT = "no_relevant_result"
 REASON_EMPTY_CATALOG = "empty_catalog"
+NEAREST_COUNT = 6
 
 
 def _text_search(query_text: str, top_k: int, filters: dict, user, started: float) -> dict:
@@ -150,6 +154,9 @@ def visual_search(uploaded_file, model_version: str | None = None, top_k: int | 
     inference_ms = int((time.perf_counter() - t0) * 1000)
 
     ranked = rank_products(model_version, query_vector, top_k, filters)
+    # Like Google Lens, never answer with a blank page: when nothing passes the similarity threshold, also return
+    # the closest products (clearly flagged as "nearest", not as matches).
+    nearest = [] if ranked else rank_products(model_version, query_vector, NEAREST_COUNT, filters, min_similarity=-1.0)
     prediction = _predict_category(ranked)
     latency_ms = int((time.perf_counter() - started) * 1000)
 
@@ -172,6 +179,7 @@ def visual_search(uploaded_file, model_version: str | None = None, top_k: int | 
         "inference_ms": inference_ms,
         "latency_ms": latency_ms,
         "reason": None if ranked else REASON_NO_RELEVANT,
+        "nearest": nearest,
     }
 
 

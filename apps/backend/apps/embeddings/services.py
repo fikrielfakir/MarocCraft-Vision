@@ -133,6 +133,11 @@ def queue_image_indexing(image: ProductImage, versions: list[str] | None = None)
 def index_images_batch(images: list[ProductImage], version: str, batch_size: int = 16, force: bool = False) -> int:
     """Synchronous batched indexing used by management commands (seed / rebuild)."""
     model = get_or_create_model(version)
+    # Vectors computed with a different preprocessing are not comparable with new queries: recompute all.
+    current_config = ModelRegistry.get(version).preprocessing_config
+    if model.preprocessing_config and model.preprocessing_config != current_config and not force:
+        logger.warning("%s: preprocessing changed since last indexing — recomputing every embedding.", version)
+        force = True
     if not force:
         done = set(ImageEmbedding.objects.filter(model=model).values_list("image_id", flat=True))
         images = [im for im in images if im.pk not in done]

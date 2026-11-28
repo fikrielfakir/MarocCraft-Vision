@@ -48,16 +48,22 @@ class VisualSearchView(APIView):
                 "filters": serializer.filters(),
             },
             "analysis": outcome["analysis"],
-            "results": [
-                {
-                    "rank": rank,
-                    "product": ProductListSerializer(item.product, context=context).data,
-                    "visual_similarity": round(item.score, 4) if item.score is not None else None,
-                    "matched_image_id": item.matched_image_id,
-                }
-                for rank, item in enumerate(outcome["ranked"], start=1)
-            ],
+            "results": _rows(outcome["ranked"], context),
+            # Closest products when nothing passed the threshold (reason = no_relevant_result); empty otherwise.
+            "nearest": _rows(outcome.get("nearest", []), context),
         }, status=status.HTTP_200_OK)
+
+
+def _rows(ranked, context) -> list[dict]:
+    return [
+        {
+            "rank": rank,
+            "product": ProductListSerializer(item.product, context=context).data,
+            "visual_similarity": round(item.score, 4) if item.score is not None else None,
+            "matched_image_id": item.matched_image_id,
+        }
+        for rank, item in enumerate(ranked, start=1)
+    ]
 
 
 @api_view(["GET"])

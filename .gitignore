@@ -27,3 +27,14 @@ apps/mobile/expo-env.d.ts
 apps/backend/.wheels/
 apps/backend/var/
 .env.prod
+
+# Raw dataset images (keep out of Git; document them in data/SOURCES.md)
+data/images/
+data/test_queries/*.jpg
+data/test_queries/*.png
+data/commons/
+# server backups (deploy/hostinger/backup.sh)
+backups/
+data/training/
+data/test_photos/*.jpg
+data/test_photos/*.zip

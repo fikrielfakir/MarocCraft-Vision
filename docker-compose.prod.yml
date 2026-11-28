@@ -29,6 +29,8 @@ services:
       args:
         WITH_TRANSFORMERS: ${WITH_TRANSFORMERS:-0}
     command: celery -A config worker -l info --concurrency 1
+    healthcheck:
+      disable: true      # the image's HTTP healthcheck is for the API, not the Celery worker
     env_file: .env.prod
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
@@ -63,7 +65,7 @@ services:
 
   caddy:
     image: caddy:2-alpine
-    ports: ["80:80", "443:443"]
+    ports: ["80:80", "443:443", "443:443/udp"]   # 443/udp = HTTP/3
     environment:
       API_DOMAIN: ${API_DOMAIN}
     volumes:

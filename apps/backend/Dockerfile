@@ -13,7 +13,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     KERAS_HOME=/data/models/keras \
     HF_HOME=/data/models/huggingface \
     MEDIA_ROOT=/data/media \
-    CBIR_INDEX_DIR=/data/indexes
+    CBIR_INDEX_DIR=/data/indexes \
+    CBIR_FINETUNED_DIR=/data/models/finetuned
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libgomp1 curl \

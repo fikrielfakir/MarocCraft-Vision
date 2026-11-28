@@ -13,7 +13,8 @@ import { Button, IconButton } from './ui';
 
 const PRICE_STEPS = ['300', '600', '1000', '2000'];
 
-/** Bottom sheet: category (multi), max price, region. Counts come from /products/facets/. */
+/** Bottom sheet: category (multi), max price, availability, type, brand/atelier, region (cahier EF-M18).
+ * Counts come from /products/facets/. */
 export function FilterSheet({ visible, value, onClose, onApply }: {
   visible: boolean; value: SearchFilters; onClose: () => void; onApply: (f: SearchFilters) => void;
 }) {
@@ -78,6 +79,53 @@ export function FilterSheet({ visible, value, onClose, onApply }: {
               );
             })}
           </View>
+
+          <Pressable accessibilityRole="switch" accessibilityState={{ checked: draft.in_stock === 'true' }}
+            onPress={() => setDraft({ ...draft, in_stock: draft.in_stock === 'true' ? undefined : 'true' })}
+            style={[styles.row, draft.in_stock === 'true' && { backgroundColor: colors.greenSoft }]}>
+            <Text style={styles.rowText}>Disponible uniquement (en stock)</Text>
+            <View style={[styles.box, draft.in_stock === 'true' && { backgroundColor: colors.green, borderColor: colors.green }]}>
+              {draft.in_stock === 'true' ? <Check size={14} color={colors.white} /> : null}
+            </View>
+          </Pressable>
+
+          {(regionFacets.data?.subcategories ?? []).length ? (
+            <>
+              <Text style={styles.section}>Type</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {[{ subcategory: '', count: 0 }, ...(regionFacets.data?.subcategories ?? [])].map((t) => {
+                  const on = (draft.subcategory ?? '') === t.subcategory;
+                  return (
+                    <Pressable key={t.subcategory || 'all'} accessibilityRole="radio" accessibilityState={{ selected: on }}
+                      onPress={() => setDraft({ ...draft, subcategory: t.subcategory || undefined })} style={[styles.pill, on && styles.pillOn]}>
+                      <Text style={[styles.pillText, on && { color: colors.white }]}>
+                        {t.subcategory ? `${t.subcategory.charAt(0).toUpperCase()}${t.subcategory.slice(1)} (${t.count})` : 'Tous'}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </>
+          ) : null}
+
+          {(regionFacets.data?.brands ?? []).length ? (
+            <>
+              <Text style={styles.section}>Marque / atelier</Text>
+              {[{ brand: '', count: 0 }, ...(regionFacets.data?.brands ?? [])].map((x) => {
+                const on = (draft.brand ?? '') === x.brand;
+                return (
+                  <Pressable key={x.brand || 'all'} accessibilityRole="radio" accessibilityState={{ selected: on }}
+                    onPress={() => setDraft({ ...draft, brand: x.brand || undefined })} style={styles.row}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 }}>
+                      <View style={[styles.radio, on && { borderColor: colors.green }]}>{on ? <View style={styles.radioDot} /> : null}</View>
+                      <Text numberOfLines={1} style={[styles.rowText, { flexShrink: 1 }]}>{x.brand || 'Toutes les marques'}</Text>
+                    </View>
+                    {x.brand ? <Text style={styles.count}>{x.count}</Text> : null}
+                  </Pressable>
+                );
+              })}
+            </>
+          ) : null}
 
           <Text style={styles.section}>Région</Text>
           {[{ region: '', count: 0 }, ...(regionFacets.data?.regions ?? [])].map((r) => {

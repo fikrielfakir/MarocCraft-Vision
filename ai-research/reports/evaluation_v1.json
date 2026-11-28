@@ -6,8 +6,8 @@
       "mrr": 1.0,
       "ndcg_at_10": 0.9422,
       "top1_exact_accuracy": 1.0,
-      "latency_mean_ms": 212.5,
-      "latency_p95_ms": 255.4,
+      "latency_mean_ms": 130.5,
+      "latency_p95_ms": 153.9,
       "queries": 100
     },
     "breakdown": {
@@ -17,8 +17,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9339,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 209.2,
-        "latency_p95_ms": 228.0,
+        "latency_mean_ms": 132.8,
+        "latency_p95_ms": 145.1,
         "queries": 20
       },
       "blur_jpeg": {
@@ -27,8 +27,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9454,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 204.4,
-        "latency_p95_ms": 232.3,
+        "latency_mean_ms": 127.2,
+        "latency_p95_ms": 138.9,
         "queries": 20
       },
       "crop": {
@@ -37,8 +37,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9558,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 226.5,
-        "latency_p95_ms": 290.0,
+        "latency_mean_ms": 131.8,
+        "latency_p95_ms": 156.8,
         "queries": 20
       },
       "low_light": {
@@ -47,8 +47,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9439,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 211.8,
-        "latency_p95_ms": 255.4,
+        "latency_mean_ms": 129.6,
+        "latency_p95_ms": 147.5,
         "queries": 20
       },
       "rotation": {
@@ -57,12 +57,274 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9318,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 210.6,
-        "latency_p95_ms": 241.6,
+        "latency_mean_ms": 131.0,
+        "latency_p95_ms": 156.1,
         "queries": 20
       }
     },
     "config": {
+      "failures": [
+        {
+          "query_id": 96,
+          "query_image": "evaluation/v1_20_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.8
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.503
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.439
+            }
+          ]
+        },
+        {
+          "query_id": 97,
+          "query_image": "evaluation/v1_20_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.84
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.53
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.482
+            }
+          ]
+        },
+        {
+          "query_id": 98,
+          "query_image": "evaluation/v1_20_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.96
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.531
+            },
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.475
+            }
+          ]
+        },
+        {
+          "query_id": 99,
+          "query_image": "evaluation/v1_20_background.jpg",
+          "perturbation": "background",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.849
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.53
+            },
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.477
+            }
+          ]
+        },
+        {
+          "query_id": 100,
+          "query_image": "evaluation/v1_20_blur_jpeg.jpg",
+          "perturbation": "blur_jpeg",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.729
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.5
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.428
+            }
+          ]
+        },
+        {
+          "query_id": 7,
+          "query_image": "evaluation/v1_2_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Tagine en céramique bleue",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Tagine en céramique bleue",
+              "category": "Poterie",
+              "score": 0.762
+            },
+            {
+              "name": "Tagine en terre cuite",
+              "category": "Poterie",
+              "score": 0.735
+            },
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.556
+            }
+          ]
+        },
+        {
+          "query_id": 19,
+          "query_image": "evaluation/v1_4_background.jpg",
+          "perturbation": "background",
+          "expected": "Assiette zellige bleue",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.841
+            },
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.523
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.506
+            }
+          ]
+        },
+        {
+          "query_id": 20,
+          "query_image": "evaluation/v1_4_blur_jpeg.jpg",
+          "perturbation": "blur_jpeg",
+          "expected": "Assiette zellige bleue",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.807
+            },
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.516
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.49
+            }
+          ]
+        },
+        {
+          "query_id": 27,
+          "query_image": "evaluation/v1_6_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Tagine en terre cuite",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Tagine en terre cuite",
+              "category": "Poterie",
+              "score": 0.716
+            },
+            {
+              "name": "Tagine en céramique bleue",
+              "category": "Poterie",
+              "score": 0.666
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.618
+            }
+          ]
+        },
+        {
+          "query_id": 36,
+          "query_image": "evaluation/v1_8_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Assiette rosace",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.932
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.572
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.486
+            }
+          ]
+        }
+      ],
       "model_version": "mobilenet_v2_v1",
       "embedding_dimension": 1280,
       "preprocessing": {
@@ -83,7 +345,7 @@
       },
       "catalog_products": 15
     },
-    "run_id": 1
+    "run_id": 17
   },
   "resnet50_v1": {
     "metrics": {
@@ -92,8 +354,8 @@
       "mrr": 0.995,
       "ndcg_at_10": 0.9302,
       "top1_exact_accuracy": 0.99,
-      "latency_mean_ms": 532.2,
-      "latency_p95_ms": 1142.5,
+      "latency_mean_ms": 274.5,
+      "latency_p95_ms": 297.7,
       "queries": 100
     },
     "breakdown": {
@@ -103,8 +365,8 @@
         "mrr": 0.975,
         "ndcg_at_10": 0.9255,
         "top1_exact_accuracy": 0.95,
-        "latency_mean_ms": 530.8,
-        "latency_p95_ms": 1088.9,
+        "latency_mean_ms": 273.8,
+        "latency_p95_ms": 291.5,
         "queries": 20
       },
       "blur_jpeg": {
@@ -113,8 +375,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9314,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 522.2,
-        "latency_p95_ms": 1006.8,
+        "latency_mean_ms": 271.3,
+        "latency_p95_ms": 288.2,
         "queries": 20
       },
       "crop": {
@@ -123,8 +385,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9325,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 502.2,
-        "latency_p95_ms": 829.9,
+        "latency_mean_ms": 270.8,
+        "latency_p95_ms": 285.2,
         "queries": 20
       },
       "low_light": {
@@ -133,8 +395,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9373,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 552.0,
-        "latency_p95_ms": 1162.4,
+        "latency_mean_ms": 279.1,
+        "latency_p95_ms": 313.1,
         "queries": 20
       },
       "rotation": {
@@ -143,12 +405,274 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.9245,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 553.5,
-        "latency_p95_ms": 1142.5,
+        "latency_mean_ms": 277.5,
+        "latency_p95_ms": 296.2,
         "queries": 20
       }
     },
     "config": {
+      "failures": [
+        {
+          "query_id": 69,
+          "query_image": "evaluation/v1_14_background.jpg",
+          "perturbation": "background",
+          "expected": "Cartable en cuir",
+          "expected_category": "Maroquinerie",
+          "rr": 0.5,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.807
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.805
+            },
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.633
+            }
+          ]
+        },
+        {
+          "query_id": 86,
+          "query_image": "evaluation/v1_18_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.947
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.559
+            },
+            {
+              "name": "Tagine en terre cuite",
+              "category": "Poterie",
+              "score": 0.544
+            }
+          ]
+        },
+        {
+          "query_id": 87,
+          "query_image": "evaluation/v1_18_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.888
+            },
+            {
+              "name": "Tagine en terre cuite",
+              "category": "Poterie",
+              "score": 0.533
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.525
+            }
+          ]
+        },
+        {
+          "query_id": 88,
+          "query_image": "evaluation/v1_18_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.918
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.534
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.532
+            }
+          ]
+        },
+        {
+          "query_id": 89,
+          "query_image": "evaluation/v1_18_background.jpg",
+          "perturbation": "background",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.81
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.516
+            },
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.507
+            }
+          ]
+        },
+        {
+          "query_id": 92,
+          "query_image": "evaluation/v1_19_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Boucles d'oreilles émaillées",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Boucles d'oreilles émaillées",
+              "category": "Bijoux",
+              "score": 0.879
+            },
+            {
+              "name": "Lanterne ajourée",
+              "category": "Luminaires",
+              "score": 0.548
+            },
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.537
+            }
+          ]
+        },
+        {
+          "query_id": 93,
+          "query_image": "evaluation/v1_19_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Boucles d'oreilles émaillées",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Boucles d'oreilles émaillées",
+              "category": "Bijoux",
+              "score": 0.887
+            },
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.605
+            },
+            {
+              "name": "Lanterne ajourée",
+              "category": "Luminaires",
+              "score": 0.592
+            }
+          ]
+        },
+        {
+          "query_id": 94,
+          "query_image": "evaluation/v1_19_background.jpg",
+          "perturbation": "background",
+          "expected": "Boucles d'oreilles émaillées",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Boucles d'oreilles émaillées",
+              "category": "Bijoux",
+              "score": 0.71
+            },
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.544
+            },
+            {
+              "name": "Lanterne ajourée",
+              "category": "Luminaires",
+              "score": 0.509
+            }
+          ]
+        },
+        {
+          "query_id": 95,
+          "query_image": "evaluation/v1_19_blur_jpeg.jpg",
+          "perturbation": "blur_jpeg",
+          "expected": "Boucles d'oreilles émaillées",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Boucles d'oreilles émaillées",
+              "category": "Bijoux",
+              "score": 0.888
+            },
+            {
+              "name": "Lanterne ajourée",
+              "category": "Luminaires",
+              "score": 0.656
+            },
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.569
+            }
+          ]
+        },
+        {
+          "query_id": 96,
+          "query_image": "evaluation/v1_20_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.91
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.683
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.61
+            }
+          ]
+        }
+      ],
       "model_version": "resnet50_v1",
       "embedding_dimension": 2048,
       "preprocessing": {
@@ -169,7 +693,1053 @@
       },
       "catalog_products": 15
     },
-    "run_id": 2
+    "run_id": 18
+  },
+  "siglip_vit_b16_v1": {
+    "metrics": {
+      "precision_at_5": 0.472,
+      "recall_at_10": 0.92,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.9482,
+      "top1_exact_accuracy": 1.0,
+      "latency_mean_ms": 370.4,
+      "latency_p95_ms": 419.9,
+      "queries": 100
+    },
+    "breakdown": {
+      "background": {
+        "precision_at_5": 0.47,
+        "recall_at_10": 0.9083,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9429,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 373.5,
+        "latency_p95_ms": 419.3,
+        "queries": 20
+      },
+      "blur_jpeg": {
+        "precision_at_5": 0.48,
+        "recall_at_10": 0.9333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9549,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 367.0,
+        "latency_p95_ms": 417.8,
+        "queries": 20
+      },
+      "crop": {
+        "precision_at_5": 0.48,
+        "recall_at_10": 0.925,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9509,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 367.8,
+        "latency_p95_ms": 403.4,
+        "queries": 20
+      },
+      "low_light": {
+        "precision_at_5": 0.46,
+        "recall_at_10": 0.925,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9477,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 365.6,
+        "latency_p95_ms": 392.7,
+        "queries": 20
+      },
+      "rotation": {
+        "precision_at_5": 0.47,
+        "recall_at_10": 0.9083,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9446,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 377.8,
+        "latency_p95_ms": 451.3,
+        "queries": 20
+      }
+    },
+    "config": {
+      "failures": [
+        {
+          "query_id": 86,
+          "query_image": "evaluation/v1_18_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.961
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.799
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.789
+            }
+          ]
+        },
+        {
+          "query_id": 87,
+          "query_image": "evaluation/v1_18_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.901
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.718
+            },
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.717
+            }
+          ]
+        },
+        {
+          "query_id": 88,
+          "query_image": "evaluation/v1_18_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.978
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.79
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.774
+            }
+          ]
+        },
+        {
+          "query_id": 89,
+          "query_image": "evaluation/v1_18_background.jpg",
+          "perturbation": "background",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.951
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.767
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.767
+            }
+          ]
+        },
+        {
+          "query_id": 90,
+          "query_image": "evaluation/v1_18_blur_jpeg.jpg",
+          "perturbation": "blur_jpeg",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.888
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.709
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.698
+            }
+          ]
+        },
+        {
+          "query_id": 96,
+          "query_image": "evaluation/v1_20_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.974
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.833
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.816
+            }
+          ]
+        },
+        {
+          "query_id": 97,
+          "query_image": "evaluation/v1_20_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.929
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.789
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.779
+            }
+          ]
+        },
+        {
+          "query_id": 98,
+          "query_image": "evaluation/v1_20_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.978
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.815
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.797
+            }
+          ]
+        },
+        {
+          "query_id": 99,
+          "query_image": "evaluation/v1_20_background.jpg",
+          "perturbation": "background",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.964
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.827
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.805
+            }
+          ]
+        },
+        {
+          "query_id": 100,
+          "query_image": "evaluation/v1_20_blur_jpeg.jpg",
+          "perturbation": "blur_jpeg",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.877
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.753
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.744
+            }
+          ]
+        }
+      ],
+      "model_version": "siglip_vit_b16_v1",
+      "embedding_dimension": 768,
+      "preprocessing": {
+        "input_size": 224,
+        "pad_to_square": true,
+        "background": "white",
+        "l2_normalized": true,
+        "library": "open_clip",
+        "model": "hf-hub:timm/ViT-B-16-SigLIP",
+        "pretrained": null,
+        "transform": "model-specific (resize+center-crop+normalize)"
+      },
+      "index_method": "numpy exact cosine",
+      "relevance": "grade2=same product, grade1=same category",
+      "k": {
+        "precision": 5,
+        "recall": 10,
+        "ndcg": 10
+      },
+      "catalog_products": 15
+    },
+    "run_id": 19
+  },
+  "clip_vit_b32_v1": {
+    "metrics": {
+      "precision_at_5": 0.482,
+      "recall_at_10": 0.91,
+      "mrr": 0.995,
+      "ndcg_at_10": 0.9437,
+      "top1_exact_accuracy": 0.99,
+      "latency_mean_ms": 124.1,
+      "latency_p95_ms": 132.4,
+      "queries": 100
+    },
+    "breakdown": {
+      "background": {
+        "precision_at_5": 0.49,
+        "recall_at_10": 0.9167,
+        "mrr": 0.975,
+        "ndcg_at_10": 0.9358,
+        "top1_exact_accuracy": 0.95,
+        "latency_mean_ms": 127.2,
+        "latency_p95_ms": 133.5,
+        "queries": 20
+      },
+      "blur_jpeg": {
+        "precision_at_5": 0.49,
+        "recall_at_10": 0.9167,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9462,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 122.3,
+        "latency_p95_ms": 137.4,
+        "queries": 20
+      },
+      "crop": {
+        "precision_at_5": 0.47,
+        "recall_at_10": 0.8917,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9434,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 121.9,
+        "latency_p95_ms": 128.0,
+        "queries": 20
+      },
+      "low_light": {
+        "precision_at_5": 0.47,
+        "recall_at_10": 0.925,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9454,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 124.3,
+        "latency_p95_ms": 130.5,
+        "queries": 20
+      },
+      "rotation": {
+        "precision_at_5": 0.49,
+        "recall_at_10": 0.9,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9478,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 124.6,
+        "latency_p95_ms": 132.3,
+        "queries": 20
+      }
+    },
+    "config": {
+      "failures": [
+        {
+          "query_id": 69,
+          "query_image": "evaluation/v1_14_background.jpg",
+          "perturbation": "background",
+          "expected": "Cartable en cuir",
+          "expected_category": "Maroquinerie",
+          "rr": 0.5,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.894
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.846
+            },
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.733
+            }
+          ]
+        },
+        {
+          "query_id": 86,
+          "query_image": "evaluation/v1_18_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.931
+            },
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.659
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.641
+            }
+          ]
+        },
+        {
+          "query_id": 87,
+          "query_image": "evaluation/v1_18_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.843
+            },
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.618
+            },
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.601
+            }
+          ]
+        },
+        {
+          "query_id": 88,
+          "query_image": "evaluation/v1_18_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.933
+            },
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.621
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.62
+            }
+          ]
+        },
+        {
+          "query_id": 89,
+          "query_image": "evaluation/v1_18_background.jpg",
+          "perturbation": "background",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.911
+            },
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.669
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.642
+            }
+          ]
+        },
+        {
+          "query_id": 96,
+          "query_image": "evaluation/v1_20_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.921
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.722
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.667
+            }
+          ]
+        },
+        {
+          "query_id": 97,
+          "query_image": "evaluation/v1_20_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.897
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.713
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.684
+            }
+          ]
+        },
+        {
+          "query_id": 98,
+          "query_image": "evaluation/v1_20_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.897
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.674
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.639
+            }
+          ]
+        },
+        {
+          "query_id": 99,
+          "query_image": "evaluation/v1_20_background.jpg",
+          "perturbation": "background",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.907
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.726
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.674
+            }
+          ]
+        },
+        {
+          "query_id": 100,
+          "query_image": "evaluation/v1_20_blur_jpeg.jpg",
+          "perturbation": "blur_jpeg",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.779
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.579
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.549
+            }
+          ]
+        }
+      ],
+      "model_version": "clip_vit_b32_v1",
+      "embedding_dimension": 512,
+      "preprocessing": {
+        "input_size": 224,
+        "pad_to_square": true,
+        "background": "white",
+        "l2_normalized": true,
+        "library": "open_clip",
+        "model": "ViT-B-32",
+        "pretrained": "laion2b_s34b_b79k",
+        "transform": "model-specific (resize+center-crop+normalize)"
+      },
+      "index_method": "numpy exact cosine",
+      "relevance": "grade2=same product, grade1=same category",
+      "k": {
+        "precision": 5,
+        "recall": 10,
+        "ndcg": 10
+      },
+      "catalog_products": 15
+    },
+    "run_id": 20
+  },
+  "dinov2_vit_b14_v1": {
+    "metrics": {
+      "precision_at_5": 0.48,
+      "recall_at_10": 0.9383,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.9527,
+      "top1_exact_accuracy": 1.0,
+      "latency_mean_ms": 489.0,
+      "latency_p95_ms": 553.4,
+      "queries": 100
+    },
+    "breakdown": {
+      "background": {
+        "precision_at_5": 0.48,
+        "recall_at_10": 0.9167,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9448,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 487.6,
+        "latency_p95_ms": 522.8,
+        "queries": 20
+      },
+      "blur_jpeg": {
+        "precision_at_5": 0.46,
+        "recall_at_10": 0.9667,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.96,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 480.1,
+        "latency_p95_ms": 540.9,
+        "queries": 20
+      },
+      "crop": {
+        "precision_at_5": 0.48,
+        "recall_at_10": 0.925,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9462,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 500.6,
+        "latency_p95_ms": 560.8,
+        "queries": 20
+      },
+      "low_light": {
+        "precision_at_5": 0.5,
+        "recall_at_10": 0.925,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9501,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 481.8,
+        "latency_p95_ms": 534.0,
+        "queries": 20
+      },
+      "rotation": {
+        "precision_at_5": 0.48,
+        "recall_at_10": 0.9583,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9622,
+        "top1_exact_accuracy": 1.0,
+        "latency_mean_ms": 494.8,
+        "latency_p95_ms": 553.4,
+        "queries": 20
+      }
+    },
+    "config": {
+      "failures": [
+        {
+          "query_id": 96,
+          "query_image": "evaluation/v1_20_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.914
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.548
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.439
+            }
+          ]
+        },
+        {
+          "query_id": 97,
+          "query_image": "evaluation/v1_20_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.926
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.506
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.447
+            }
+          ]
+        },
+        {
+          "query_id": 98,
+          "query_image": "evaluation/v1_20_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.992
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.523
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.419
+            }
+          ]
+        },
+        {
+          "query_id": 99,
+          "query_image": "evaluation/v1_20_background.jpg",
+          "perturbation": "background",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.935
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.479
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.402
+            }
+          ]
+        },
+        {
+          "query_id": 100,
+          "query_image": "evaluation/v1_20_blur_jpeg.jpg",
+          "perturbation": "blur_jpeg",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 1.0,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.806
+            },
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.425
+            },
+            {
+              "name": "Vase en terre cuite",
+              "category": "Poterie",
+              "score": 0.368
+            }
+          ]
+        },
+        {
+          "query_id": 16,
+          "query_image": "evaluation/v1_4_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Assiette zellige bleue",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.847
+            },
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.646
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.497
+            }
+          ]
+        },
+        {
+          "query_id": 17,
+          "query_image": "evaluation/v1_4_rotation.jpg",
+          "perturbation": "rotation",
+          "expected": "Assiette zellige bleue",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.876
+            },
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.592
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.432
+            }
+          ]
+        },
+        {
+          "query_id": 19,
+          "query_image": "evaluation/v1_4_background.jpg",
+          "perturbation": "background",
+          "expected": "Assiette zellige bleue",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.9
+            },
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.591
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.448
+            }
+          ]
+        },
+        {
+          "query_id": 20,
+          "query_image": "evaluation/v1_4_blur_jpeg.jpg",
+          "perturbation": "blur_jpeg",
+          "expected": "Assiette zellige bleue",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.755
+            },
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.425
+            },
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.364
+            }
+          ]
+        },
+        {
+          "query_id": 36,
+          "query_image": "evaluation/v1_8_crop.jpg",
+          "perturbation": "crop",
+          "expected": "Assiette rosace",
+          "expected_category": "Poterie",
+          "rr": 1.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Assiette rosace",
+              "category": "Poterie",
+              "score": 0.96
+            },
+            {
+              "name": "Tapis berbère à losanges",
+              "category": "Tapis",
+              "score": 0.609
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.537
+            }
+          ]
+        }
+      ],
+      "model_version": "dinov2_vit_b14_v1",
+      "embedding_dimension": 768,
+      "preprocessing": {
+        "input_size": 224,
+        "pad_to_square": true,
+        "background": "white",
+        "l2_normalized": true,
+        "library": "timm",
+        "model": "vit_base_patch14_dinov2.lvd142m",
+        "pooling": "CLS token"
+      },
+      "index_method": "numpy exact cosine",
+      "relevance": "grade2=same product, grade1=same category",
+      "k": {
+        "precision": 5,
+        "recall": 10,
+        "ndcg": 10
+      },
+      "catalog_products": 15
+    },
+    "run_id": 21
   },
   "color_hist_v1": {
     "metrics": {
@@ -178,8 +1748,8 @@
       "mrr": 0.8121,
       "ndcg_at_10": 0.7664,
       "top1_exact_accuracy": 0.76,
-      "latency_mean_ms": 11.3,
-      "latency_p95_ms": 12.1,
+      "latency_mean_ms": 6.3,
+      "latency_p95_ms": 8.8,
       "queries": 100
     },
     "breakdown": {
@@ -189,8 +1759,8 @@
         "mrr": 0.6635,
         "ndcg_at_10": 0.6875,
         "top1_exact_accuracy": 0.55,
-        "latency_mean_ms": 11.4,
-        "latency_p95_ms": 12.2,
+        "latency_mean_ms": 8.1,
+        "latency_p95_ms": 10.2,
         "queries": 20
       },
       "blur_jpeg": {
@@ -199,8 +1769,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.8738,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 6.8,
-        "latency_p95_ms": 7.6,
+        "latency_mean_ms": 4.4,
+        "latency_p95_ms": 5.3,
         "queries": 20
       },
       "crop": {
@@ -209,8 +1779,8 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.8768,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 8.4,
-        "latency_p95_ms": 9.8,
+        "latency_mean_ms": 5.8,
+        "latency_p95_ms": 6.8,
         "queries": 20
       },
       "low_light": {
@@ -219,8 +1789,8 @@
         "mrr": 0.3968,
         "ndcg_at_10": 0.5163,
         "top1_exact_accuracy": 0.25,
-        "latency_mean_ms": 19.6,
-        "latency_p95_ms": 12.1,
+        "latency_mean_ms": 6.2,
+        "latency_p95_ms": 7.8,
         "queries": 20
       },
       "rotation": {
@@ -229,12 +1799,274 @@
         "mrr": 1.0,
         "ndcg_at_10": 0.8775,
         "top1_exact_accuracy": 1.0,
-        "latency_mean_ms": 10.1,
-        "latency_p95_ms": 11.7,
+        "latency_mean_ms": 6.9,
+        "latency_p95_ms": 7.5,
         "queries": 20
       }
     },
     "config": {
+      "failures": [
+        {
+          "query_id": 28,
+          "query_image": "evaluation/v1_6_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Tagine en terre cuite",
+          "expected_category": "Poterie",
+          "rr": 0.0,
+          "p5": 0.0,
+          "top3": [
+            {
+              "name": "Sac en cuir artisanal",
+              "category": "Maroquinerie",
+              "score": 0.208
+            },
+            {
+              "name": "Cartable en cuir",
+              "category": "Maroquinerie",
+              "score": 0.207
+            },
+            {
+              "name": "Tapis berbère à losanges",
+              "category": "Tapis",
+              "score": 0.205
+            }
+          ]
+        },
+        {
+          "query_id": 98,
+          "query_image": "evaluation/v1_20_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Panier tressé",
+          "expected_category": "Vannerie",
+          "rr": 0.0,
+          "p5": 0.0,
+          "top3": [
+            {
+              "name": "Tagine en céramique bleue",
+              "category": "Poterie",
+              "score": 0.161
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.153
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.149
+            }
+          ]
+        },
+        {
+          "query_id": 23,
+          "query_image": "evaluation/v1_5_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Vase en terre cuite",
+          "expected_category": "Poterie",
+          "rr": 0.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Tagine en céramique bleue",
+              "category": "Poterie",
+              "score": 0.161
+            },
+            {
+              "name": "Tapis berbère à losanges",
+              "category": "Tapis",
+              "score": 0.157
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.153
+            }
+          ]
+        },
+        {
+          "query_id": 34,
+          "query_image": "evaluation/v1_7_background.jpg",
+          "perturbation": "background",
+          "expected": "Jarre décorée",
+          "expected_category": "Poterie",
+          "rr": 0.0,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Tagine en terre cuite",
+              "category": "Poterie",
+              "score": 0.968
+            },
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.95
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.944
+            }
+          ]
+        },
+        {
+          "query_id": 88,
+          "query_image": "evaluation/v1_18_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Collier berbère",
+          "expected_category": "Bijoux",
+          "rr": 0.1,
+          "p5": 0.0,
+          "top3": [
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.181
+            },
+            {
+              "name": "Tagine en céramique bleue",
+              "category": "Poterie",
+              "score": 0.176
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.168
+            }
+          ]
+        },
+        {
+          "query_id": 53,
+          "query_image": "evaluation/v1_11_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Tapis berbère à losanges",
+          "expected_category": "Tapis",
+          "rr": 0.1,
+          "p5": 0.2,
+          "top3": [
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.838
+            },
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.809
+            },
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.799
+            }
+          ]
+        },
+        {
+          "query_id": 38,
+          "query_image": "evaluation/v1_8_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Assiette rosace",
+          "expected_category": "Poterie",
+          "rr": 0.1,
+          "p5": 0.4,
+          "top3": [
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.81
+            },
+            {
+              "name": "Collier berbère",
+              "category": "Bijoux",
+              "score": 0.796
+            },
+            {
+              "name": "Tagine en céramique bleue",
+              "category": "Poterie",
+              "score": 0.788
+            }
+          ]
+        },
+        {
+          "query_id": 78,
+          "query_image": "evaluation/v1_16_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Lanterne en laiton",
+          "expected_category": "Luminaires",
+          "rr": 0.1111111111111111,
+          "p5": 0.0,
+          "top3": [
+            {
+              "name": "Tagine en céramique bleue",
+              "category": "Poterie",
+              "score": 0.153
+            },
+            {
+              "name": "Assiette zellige bleue",
+              "category": "Poterie",
+              "score": 0.147
+            },
+            {
+              "name": "Tapis berbère à losanges",
+              "category": "Tapis",
+              "score": 0.143
+            }
+          ]
+        },
+        {
+          "query_id": 63,
+          "query_image": "evaluation/v1_13_low_light.jpg",
+          "perturbation": "low_light",
+          "expected": "Sac en cuir artisanal",
+          "expected_category": "Maroquinerie",
+          "rr": 0.125,
+          "p5": 0.0,
+          "top3": [
+            {
+              "name": "Tapis berbère à losanges",
+              "category": "Tapis",
+              "score": 0.161
+            },
+            {
+              "name": "Tagine en céramique bleue",
+              "category": "Poterie",
+              "score": 0.157
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.146
+            }
+          ]
+        },
+        {
+          "query_id": 9,
+          "query_image": "evaluation/v1_2_background.jpg",
+          "perturbation": "background",
+          "expected": "Tagine en céramique bleue",
+          "expected_category": "Poterie",
+          "rr": 0.14285714285714285,
+          "p5": 0.0,
+          "top3": [
+            {
+              "name": "Lanterne en laiton",
+              "category": "Luminaires",
+              "score": 0.771
+            },
+            {
+              "name": "Tapis amazigh tissé main",
+              "category": "Tapis",
+              "score": 0.75
+            },
+            {
+              "name": "Panier tressé",
+              "category": "Vannerie",
+              "score": 0.74
+            }
+          ]
+        }
+      ],
       "model_version": "color_hist_v1",
       "embedding_dimension": 360,
       "preprocessing": {
@@ -261,6 +2093,6 @@
       },
       "catalog_products": 15
     },
-    "run_id": 3
+    "run_id": 22
   }
 }

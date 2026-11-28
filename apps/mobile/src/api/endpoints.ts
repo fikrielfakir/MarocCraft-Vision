@@ -28,6 +28,8 @@ export const Api = {
   categories: () => api.get<Category[]>('/categories/').then((r) => r.data),
   products: (params: Record<string, string | number | undefined>) =>
     api.get<Paginated<Product>>('/products/', { params }).then((r) => r.data),
+  random: (n = 12) => api.get<{ count: number; categories: number; results: Product[] }>('/products/random/', { params: { n } })
+    .then((r) => r.data),
   facets: (params: Record<string, string | undefined>) => api.get<Facets>('/products/facets/', { params }).then((r) => r.data),
   product: (id: number | string) => api.get<ProductDetail>(`/products/${id}/`).then((r) => r.data),
   similar: (id: number | string) =>
@@ -37,16 +39,18 @@ export const Api = {
   artisan: (id: number | string) => api.get<ArtisanDetail>(`/artisans/${id}/`).then((r) => r.data),
   models: () => api.get<AIModelInfo[]>('/search/models/').then((r) => r.data),
 
-  async visualSearch(image: PickedImage, opts: {
-    model?: string; filters?: SearchFilters; onUpload?: (p: number) => void; signal?: AbortSignal;
+  /** Visual (image), text (q) or combined search — cahier EF-M11 / EF-M19. */
+  async visualSearch(image: PickedImage | null, opts: {
+    model?: string; filters?: SearchFilters; q?: string; onUpload?: (p: number) => void; signal?: AbortSignal;
   }) {
     const form = new FormData();
-    form.append('image', await imagePart(image));
+    if (image) form.append('image', await imagePart(image));
+    if (opts.q?.trim()) form.append('q', opts.q.trim());
     if (opts.model) form.append('model', opts.model);
     Object.entries(opts.filters ?? {}).forEach(([k, v]) => v && form.append(k, v));
     const res = await api.post<VisualSearchResponse>('/search/visual/', form, {
       ...multipart,
-      timeout: TIMEOUTS.upload,
+      timeout: TIMEOUTS.search,
       signal: opts.signal,
       onUploadProgress: (e) => e.total && opts.onUpload?.(e.loaded / e.total),
     });

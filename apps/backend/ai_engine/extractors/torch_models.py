@@ -112,7 +112,8 @@ class DINOv2Extractor(_TorchExtractor):
         except Exception as exc:
             raise ModelUnavailable(f"Impossible de charger {self.name} : {exc}") from exc
         self._model = model.eval()
-        config = resolve_data_config({}, model=model)
+        # Override the checkpoint's 518 px default so the transform matches the 224 px model above.
+        config = resolve_data_config({"input_size": (3, 224, 224)}, model=model)
         self._transform = create_transform(**config)
         self.input_size = 224
 

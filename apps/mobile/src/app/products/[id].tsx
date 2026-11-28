@@ -65,6 +65,9 @@ export default function ProductScreen() {
           <View style={styles.infoCard}>
             <Kicker>{p.category.name}{p.region ? ` · ${p.region}` : ''}</Kicker>
             <Text style={[styles.name, { fontSize: r.fs(26), lineHeight: r.fs(31) }]}>{p.name}</Text>
+            {p.brand || p.subcategory ? (
+              <Text style={styles.brand}>{[p.brand, p.subcategory && `${p.subcategory.charAt(0).toUpperCase()}${p.subcategory.slice(1)}`].filter(Boolean).join(' · ')}</Text>
+            ) : null}
             <View style={styles.priceRow}>
               <Text style={[styles.price, { fontSize: r.fs(26) }]}>{formatMAD(p.price_mad)}</Text>
               <View style={styles.stock}>
@@ -117,7 +120,7 @@ export default function ProductScreen() {
               <Carousel gap={12}>
                 {similar.data.results.map((s) => (
                   <ProductCard key={s.product.id} width={cardW} name={s.product.name} price={s.product.price_mad}
-                    imageUrl={s.product.image_url} similarity={s.visual_similarity} subtitle={s.product.category.name}
+                    imageUrl={s.product.thumbnail_url ?? s.product.image_url} similarity={s.visual_similarity} subtitle={s.product.category.name}
                     onPress={() => router.push(`/products/${s.product.id}`)} />
                 ))}
               </Carousel>
@@ -140,6 +143,7 @@ const styles = StyleSheet.create({
   badgeText: { fontFamily: fonts.sansBold, fontSize: 12, color: colors.white },
   infoCard: { gap: 6, marginTop: -2 },
   name: { fontFamily: fonts.serif, color: colors.text, letterSpacing: -0.3 },
+  brand: { fontFamily: fonts.sansSemibold, fontSize: 14, color: colors.textSoft },
   priceRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' },
   price: { fontFamily: fonts.sansExtrabold, color: colors.green, letterSpacing: -0.5 },
   stock: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.greenSoft, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill },

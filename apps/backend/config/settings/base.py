@@ -212,6 +212,13 @@ CBIR = {
     "DEFAULT_TOP_K": int(env("CBIR_DEFAULT_TOP_K", "12")),            # cahier EF-B13
     # Results whose cosine similarity is below this value are not returned (cahier EF-B14 starts at 0.5).
     "MIN_SIMILARITY": float(env("CBIR_MIN_SIMILARITY", "0.5")),
+    # Score scales differ per embedding space: SigLIP/CLIP give ~0.6-0.8 to unrelated products where CNNs give
+    # ~0.45-0.55 (ai-research/reports/evaluation_v1.md). Provisional values, to tune on the out-of-catalog queries.
+    # Override with JSON, e.g. CBIR_MIN_SIMILARITY_BY_MODEL='{"siglip_vit_b16_v1": 0.85}'.
+    "MIN_SIMILARITY_BY_MODEL": {
+        "siglip_vit_b16_v1": 0.85, "clip_vit_b32_v1": 0.75, "dinov2_vit_b14_v1": 0.5,
+        **__import__("json").loads(env("CBIR_MIN_SIMILARITY_BY_MODEL", "{}")),
+    },
     "THUMBNAIL_SIZE": int(env("CBIR_THUMBNAIL_SIZE", "300")),         # cahier EF-B21
 }
 

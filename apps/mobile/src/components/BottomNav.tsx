@@ -16,6 +16,7 @@ export function BottomNav({ state, descriptors, navigateToTab }: BottomTabBarPro
   const { compact, fs } = useResponsive();
   const keyboardVisible = useKeyboardState((s) => s.isVisible);
   if (keyboardVisible) return null; // never float above the keyboard
+  if (state.routes[state.index]?.name === 'scanner') return null; // full-screen Lens camera
 
   return (
     <View style={[styles.wrap, { paddingBottom: Math.max(insets.bottom, 10) }]}>

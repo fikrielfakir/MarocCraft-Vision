@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "MarocCraft Vision",
-    "slug": "maroccraft-vision",
+    "slug": "maroccraftvision",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -45,12 +45,27 @@
           "resizeMode": "contain",
           "backgroundColor": "#FBF8F3"
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "MarocCraft Vision utilise l'appareil photo pour rechercher une création par image.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
       ]
     ],
     "scheme": "maroccraft",
     "backgroundColor": "#FBF7F1",
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "091ad38f-76d9-43f4-805d-00685eb8480d"
+      }
+    },
+    "owner": "maroccraft-vision"
   }
 }

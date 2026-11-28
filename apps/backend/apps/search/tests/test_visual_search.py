@@ -77,6 +77,12 @@ def test_threshold_gives_no_relevant_result_reason(api, catalog, settings):
     settings.CBIR = {**settings.CBIR, "MIN_SIMILARITY": 0.9999}
     body = api.post(URL, {"image": upload(color=(240, 240, 20), shape="circle")}, format="multipart").json()
     assert body["results"] == [] and body["reason"] == "no_relevant_result"
+    # Lens-like fallback: the closest products are still returned, flagged separately and best first
+    scores = [row["visual_similarity"] for row in body["nearest"]]
+    assert 0 < len(scores) <= 6 and scores == sorted(scores, reverse=True)
+    settings.CBIR = {**settings.CBIR, "MIN_SIMILARITY": 0.0}
+    found = api.post(URL, {"image": upload(color=(240, 240, 20), shape="circle")}, format="multipart").json()
+    assert found["results"] and found["nearest"] == []  # nearest is only filled when there is no match
 
 
 @pytest.mark.django_db

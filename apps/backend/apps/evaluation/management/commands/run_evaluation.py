@@ -58,5 +58,13 @@ class Command(BaseCommand):
                   "|---|" + "---|" * len(next(iter(summary.values()))["breakdown"])]
         for version, data in summary.items():
             lines.append(f"| {version} | " + " | ".join(f"{v['mrr']:.3f}" for v in data["breakdown"].values()) + " |")
+        lines += ["", "## Cas d'échec (3 pires requêtes par modèle)", ""]
+        for version, data in summary.items():
+            lines.append(f"**{version}**")
+            for f in data["config"].get("failures", [])[:3]:
+                top = ", ".join(f"{t['name']} ({t['score']:.2f})" for t in f["top3"])
+                lines.append(f"- `{f['perturbation']}` — attendu *{f['expected']}* ({f['expected_category']}), "
+                             f"RR={f['rr']:.2f}, P@5={f['p5']:.2f} → top 3 : {top}")
+            lines.append("")
         (directory / f"evaluation_{dataset}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         self.stdout.write(f"Report written to {directory}")

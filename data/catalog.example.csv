@@ -1,0 +1,3 @@
+sku,name,category,subcategory,brand,artisan,region,price_mad,stock,materials,description,images,image_source,image_license,image_author
+POT-001,Tagine en céramique bleue,poterie,tagine,Atelier El Fassi,Mohamed El Fassi,Fès,320,3,Céramique émaillée,Tagine décoré à la main.,pot-001-a.jpg;pot-001-b.jpg,Photo de l'atelier (autorisation écrite),Tous droits réservés — usage accordé,Atelier El Fassi
+TAP-014,Tapis berbère Beni Ouarain,tapis,tapis,Coopérative Berrada,Amina Berrada,Khénifra,2400,1,Laine,Tapis tissé main.,tap-014.jpg,https://commons.wikimedia.org/wiki/File:Exemple.jpg,CC BY-SA 4.0,Nom de l'auteur

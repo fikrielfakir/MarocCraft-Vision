@@ -2,24 +2,39 @@ import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { ArrowRight, BadgeCheck, Camera, Heart, MapPin, ScanSearch, Search, Star } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ArrowRight, BadgeCheck, Camera, Heart, ImageIcon, MapPin, ScanSearch, Search, Star } from 'lucide-react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { errorMessage } from '@/api/client';
 import { Api } from '@/api/endpoints';
 import { Ornament, Vector, ZelligePattern } from '@/components/Art';
 import { Screen } from '@/components/Screen';
 import { ProductGridSkeleton } from '@/components/Skeleton';
-import { Avatar, Carousel, ErrorState, IconButton, ImageTile, Kicker, SectionTitle } from '@/components/ui';
+import { Avatar, Carousel, ErrorState, Grid, IconButton, ImageTile, Kicker, ProductCard, SectionTitle } from '@/components/ui';
+import { pickImage } from '@/components/usePickImage';
+import { useFavoriteToggle } from '@/store/favorites';
+import { useSearch } from '@/store/search';
 import { useAuth } from '@/store/auth';
 import { useResponsive } from '@/theme/responsive';
 import { colors, fonts, radius, shadows } from '@/theme/tokens';
 
 export default function Home() {
   const router = useRouter();
-  const home = useQuery({ queryKey: ['home'], queryFn: Api.home });
-  const user = useAuth((s) => s.user);
   const r = useResponsive();
+  const home = useQuery({ queryKey: ['home'], queryFn: Api.home });
+  // Random picks balanced across >= 4 categories; every refresh gives a new selection (cahier EF-M02 / EF-M03).
+  const discover = useQuery({ queryKey: ['random'], queryFn: () => Api.random(r.columns * 3) });
+  const select = useSearch((s) => s.select);
+  const fav = useFavoriteToggle();
+  const [text, setText] = useState('');
+  const refresh = () => { home.refetch(); discover.refetch(); };
+  const searchText = () => { if (text.trim()) router.navigate({ pathname: '/explore', params: { q: text.trim() } }); };
+  const fromGallery = async () => {
+    const picked = await pickImage('library');
+    if (picked) { select(picked); router.push('/search/lens'); }
+  };
+  const user = useAuth((s) => s.user);
   const heroImage = r.compact ? 108 : r.wide ? 220 : Math.min(150, r.width * 0.36);
   const heroTextWidth = r.contentWidth - 40 - heroImage * 0.62;
   const tileW = r.wide ? 260 : Math.round(r.contentWidth * 0.62);
@@ -27,7 +42,7 @@ export default function Home() {
   const greeting = user?.display_name ? `Bonjour, ${user.display_name.split(' ')[0]}` : 'Bienvenue';
 
   return (
-    <Screen tab back={false} onRefresh={home.refetch} refreshing={home.isRefetching}>
+    <Screen tab back={false} onRefresh={refresh} refreshing={home.isRefetching || discover.isRefetching}>
       {/* Brand header */}
       <View style={styles.brandRow}>
         <View style={styles.brandMark}>
@@ -38,6 +53,21 @@ export default function Home() {
           <Text style={[styles.brand, { fontSize: r.fs(20) }]}>MarocCraft <Text style={{ color: colors.goldDeep }}>Vision</Text></Text>
         </View>
         <IconButton icon={Heart} label="Mes favoris" onPress={() => router.push('/favorites')} />
+      </View>
+
+      {/* Search: text field + gallery + camera (cahier EF-M01) */}
+      <View style={styles.search}>
+        <Search size={20} color={colors.muted} />
+        <TextInput value={text} onChangeText={setText} placeholder="Rechercher une création…" placeholderTextColor={colors.muted}
+          style={styles.searchInput} returnKeyType="search" onSubmitEditing={searchText} accessibilityLabel="Rechercher une création" />
+        <Pressable accessibilityRole="button" accessibilityLabel="Rechercher depuis la galerie" onPress={fromGallery} hitSlop={8}
+          style={styles.searchIcon}>
+          <ImageIcon size={20} color={colors.green} />
+        </Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Rechercher avec l’appareil photo" onPress={() => router.navigate('/scanner')}
+          style={styles.searchCam}>
+          <ScanSearch size={18} color={colors.white} />
+        </Pressable>
       </View>
 
       {/* Hero */}
@@ -62,13 +92,6 @@ export default function Home() {
         </View>
       </LinearGradient>
 
-      {/* Search */}
-      <Pressable accessibilityRole="search" onPress={() => router.navigate('/explore')}
-        style={({ pressed }) => [styles.search, pressed && { borderColor: colors.gold }]}>
-        <Search size={20} color={colors.muted} />
-        <Text numberOfLines={1} style={styles.searchPlaceholder}>Rechercher une création, un artisan…</Text>
-        <View style={styles.searchCam}><ScanSearch size={18} color={colors.white} /></View>
-      </Pressable>
 
       {home.isLoading ? <ProductGridSkeleton count={4} /> : home.isError ? (
         <ErrorState message={errorMessage(home.error)} onRetry={home.refetch} />
@@ -88,6 +111,18 @@ export default function Home() {
               </Pressable>
             ))}
           </Carousel>
+
+          <SectionTitle title="Découvertes" subtitle="Une sélection au hasard, renouvelée à chaque visite"
+            action="Autres" onAction={() => discover.refetch()} />
+          {discover.isLoading ? <ProductGridSkeleton count={r.columns * 2} /> : discover.isError ? (
+            <ErrorState message={errorMessage(discover.error)} onRetry={discover.refetch} />
+          ) : (
+            <Grid data={discover.data?.results ?? []} keyExtractor={(p) => p.id} renderItem={(p) => (
+              <ProductCard name={p.name} price={p.price_mad} imageUrl={p.thumbnail_url ?? p.image_url} subtitle={p.category.name}
+                onPress={() => router.push(`/products/${p.id}`)} favorite={fav.isFavorite(p.id, p.is_favorite)}
+                onToggleFavorite={() => fav.toggle(p.id, fav.isFavorite(p.id, p.is_favorite))} />
+            )} />
+          )}
 
           <SectionTitle title="Inspirations du moment" action="Tout voir" onAction={() => router.navigate('/explore')} />
           <Carousel>
@@ -158,7 +193,8 @@ const styles = StyleSheet.create({
   heroButtonText: { fontFamily: fonts.sansExtrabold, fontSize: 14, color: colors.greenDeep },
   search: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, backgroundColor: colors.white, borderRadius: radius.pill,
     borderWidth: 1, borderColor: colors.border, paddingLeft: 18, paddingRight: 6, ...shadows.sm },
-  searchPlaceholder: { flex: 1, fontFamily: fonts.sans, fontSize: 14.5, color: colors.muted },
+  searchInput: { flex: 1, fontFamily: fonts.sans, fontSize: 15, color: colors.text, minHeight: 44 },
+  searchIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   searchCam: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.green, alignItems: 'center', justifyContent: 'center' },
   categoryImage: { backgroundColor: colors.sand, overflow: 'hidden', borderWidth: 3, borderColor: colors.white, ...shadows.sm },
   categoryLabel: { fontFamily: fonts.sansBold, fontSize: 12.5, color: colors.textSoft },

@@ -1,12 +1,12 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import {
-  ChevronRight, CircleHelp, FlaskConical, Heart, LayoutDashboard, LogIn, LogOut, LucideIcon, PackagePlus, ShieldCheck,
+  ChevronRight, CircleHelp, FlaskConical, Heart, LayoutDashboard, LogIn, LogOut, LucideIcon, PackagePlus, Server, ShieldCheck,
 } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { API_URL } from '@/api/client';
+import { getApiUrl } from '@/api/client';
 import { Ornament, Vector, ZelligePattern } from '@/components/Art';
 import { Screen } from '@/components/Screen';
 import { ConfirmDialog } from '@/components/Sheet';
@@ -50,6 +50,8 @@ export default function Profile() {
     {
       title: 'Informations',
       items: [
+        { icon: Server, label: 'Serveur', hint: getApiUrl().replace(/^https?:\/\//, '').replace(/\/api\/v\d+$/, ''),
+          onPress: () => router.push('/settings'), show: true },
         { icon: ShieldCheck, label: 'Confidentialité', hint: 'Vos photos ne sont pas conservées', onPress: () => setAbout((v) => !v), show: true },
         { icon: CircleHelp, label: 'À propos', hint: 'Comment fonctionne la recherche', onPress: () => setAbout((v) => !v), show: true },
       ],
@@ -110,7 +112,7 @@ export default function Profile() {
             Les photos envoyées pour une recherche ne sont pas conservées sur le serveur ; seuls des journaux anonymes (modèle, durée,
             nombre de résultats) sont enregistrés.
           </Body>
-          {__DEV__ ? <Body muted size={12}>API : {API_URL}</Body> : null}
+          <Body muted size={12}>Serveur : {getApiUrl()}</Body>
         </View>
       ) : null}
 

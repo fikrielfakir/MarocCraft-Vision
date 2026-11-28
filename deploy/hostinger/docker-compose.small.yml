@@ -1,0 +1,13 @@
+# Override for a small VPS (Hostinger KVM 1: 1 vCPU / 4 GB RAM). Used automatically by dc.sh when
+# SMALL_VPS=true in .env.prod. No separate Celery worker: background tasks (indexing a new photo,
+# evaluations) run inside the API process, which saves one TensorFlow copy in memory (~1.5 GB).
+services:
+  api:
+    environment:
+      CELERY_TASK_ALWAYS_EAGER: "true"
+    deploy:
+      resources:
+        limits: { memory: 2500m }
+
+  worker:
+    profiles: ["worker"]   # not started unless explicitly asked for
