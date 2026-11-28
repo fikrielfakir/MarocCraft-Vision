@@ -1,0 +1,28 @@
+# Automatic HTTPS (Let's Encrypt) for the API domain. API_DOMAIN comes from .env.prod.
+{$API_DOMAIN} {
+	encode zstd gzip
+
+	# Product photos and thumbnails straight from the shared volume (fast, cacheable).
+	handle_path /media/* {
+		root * /data/app/media
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	# Everything else -> Django (API, admin, static via WhiteNoise).
+	handle {
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+
+	request_body {
+		max_size 6MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=2592000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+}

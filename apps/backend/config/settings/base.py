@@ -203,10 +203,16 @@ CBIR = {
     "INDEXED_MODELS": env_list("CBIR_INDEXED_MODELS", "mobilenet_v2_v1,resnet50_v1,color_hist_v1"),
     # "numpy" (exact cosine, works everywhere), "pgvector" (PostgreSQL only) or "faiss".
     "SEARCH_BACKEND": env("CBIR_SEARCH_BACKEND", "numpy"),
-    "MAX_UPLOAD_MB": int(env("CBIR_MAX_UPLOAD_MB", "10")),
-    "MAX_IMAGE_PIXELS": int(env("CBIR_MAX_IMAGE_PIXELS", str(40_000_000))),
-    # Results whose cosine similarity is below this value are not returned.
-    "MIN_SIMILARITY": float(env("CBIR_MIN_SIMILARITY", "0.35")),
+    # Where FAISS indexes are persisted (one .faiss file per model version).
+    "INDEX_DIR": env("CBIR_INDEX_DIR", str(BASE_DIR / "var" / "indexes")),
+    # Load the default model + index when the server starts (set in production / gunicorn --preload).
+    "WARMUP": env_bool("CBIR_WARMUP", False),
+    "MAX_UPLOAD_MB": int(env("CBIR_MAX_UPLOAD_MB", "5")),             # cahier EF-B02
+    "MAX_IMAGE_PIXELS": int(env("CBIR_MAX_IMAGE_PIXELS", str(25_000_000))),  # cahier EF-B04
+    "DEFAULT_TOP_K": int(env("CBIR_DEFAULT_TOP_K", "12")),            # cahier EF-B13
+    # Results whose cosine similarity is below this value are not returned (cahier EF-B14 starts at 0.5).
+    "MIN_SIMILARITY": float(env("CBIR_MIN_SIMILARITY", "0.5")),
+    "THUMBNAIL_SIZE": int(env("CBIR_THUMBNAIL_SIZE", "300")),         # cahier EF-B21
 }
 
 LOGGING = {

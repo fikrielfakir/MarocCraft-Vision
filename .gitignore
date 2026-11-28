@@ -22,3 +22,8 @@ apps/mobile/android/
 Thumbs.db
 .vscode/
 apps/mobile/expo-env.d.ts
+
+# Local wheel cache / runtime data
+apps/backend/.wheels/
+apps/backend/var/
+.env.prod

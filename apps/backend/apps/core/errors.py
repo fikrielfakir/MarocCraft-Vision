@@ -12,7 +12,7 @@ from rest_framework import exceptions, status
 from rest_framework.response import Response
 from rest_framework.views import exception_handler
 
-from ai_engine.errors import CBIRError, ImageTooLarge, ModelUnavailable
+from ai_engine.errors import CBIRError, ImageTooLarge, InvalidImage, ModelUnavailable, UnsupportedFormat
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +46,10 @@ def cbir_error_to_api(exc: CBIRError) -> ApiError:
     status_code = status.HTTP_400_BAD_REQUEST
     if isinstance(exc, ImageTooLarge):
         status_code = status.HTTP_413_REQUEST_ENTITY_TOO_LARGE
+    elif isinstance(exc, UnsupportedFormat):
+        status_code = status.HTTP_415_UNSUPPORTED_MEDIA_TYPE
+    elif isinstance(exc, InvalidImage):
+        status_code = status.HTTP_422_UNPROCESSABLE_ENTITY
     elif isinstance(exc, ModelUnavailable):
         status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return ApiError(exc.code, str(exc), status_code)

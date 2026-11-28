@@ -58,7 +58,7 @@ def test_admin_rejects_non_image_upload(api, catalog, users):
     pid = catalog["Tagine bleu"].pk
     bad = SimpleUploadedFile("x.png", b"<?php echo 1; ?>", content_type="image/png")
     response = api.post(f"/api/v1/admin/products/{pid}/images/", {"image": bad}, format="multipart")
-    assert response.status_code == 400
+    assert response.status_code in (400, 422)  # Django's ImageField or our decoder rejects it
 
 
 @pytest.mark.django_db

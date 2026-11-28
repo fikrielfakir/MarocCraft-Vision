@@ -55,3 +55,37 @@ def test_artisans(api, catalog):
 def test_text_search(api, catalog):
     body = api.get("/api/v1/search/text/?q=tapis").json()
     assert body["count"] == 2
+
+
+@pytest.mark.django_db
+def test_random_is_balanced_across_categories(api, catalog):
+    body = api.get("/api/v1/products/random/?n=4").json()
+    assert body["count"] == 4 and body["categories"] == 2
+    names = [p["name"] for p in body["results"]]
+    assert len(set(names)) == 4
+
+
+@pytest.mark.django_db
+def test_thumbnails_generated_and_served(api, catalog):
+    from apps.catalog.models import ProductImage
+
+    image = ProductImage.objects.first()
+    assert image.thumbnail and max(image.thumbnail.width, image.thumbnail.height) <= 300
+    item = api.get("/api/v1/products/").json()["results"][0]
+    assert "_300" in item["thumbnail_url"]
+
+
+@pytest.mark.django_db
+def test_brand_subcategory_and_stock_filters(api, catalog):
+    from apps.catalog.models import Product
+
+    Product.objects.filter(name="Tagine bleu").update(brand="Atelier El Fassi", subcategory="tagine", stock=0)
+    assert api.get("/api/v1/products/?brand=atelier el fassi").json()["count"] == 1
+    assert api.get("/api/v1/products/?subcategory=tagine").json()["count"] == 1
+    assert api.get("/api/v1/products/?in_stock=true").json()["count"] == 3
+
+
+@pytest.mark.django_db
+def test_health_reports_index_size(api, catalog):
+    cbir = api.get("/api/v1/health/").json()["cbir"]
+    assert cbir["indexed_images"] == 4 and cbir["indexed_products"] == 4

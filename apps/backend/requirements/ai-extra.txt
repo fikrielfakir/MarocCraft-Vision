@@ -1,0 +1,6 @@
+# Transformer extension models compared in the AI lab: SigLIP, CLIP, DINOv2 (PyTorch, CPU).
+# Install with:  pip install -r requirements/ai-extra.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.6
+torchvision>=0.21
+open_clip_torch>=2.30
+timm>=1.0

@@ -1,90 +1,394 @@
 {
   "_note": "Demo data for local development only. Names, prices and artisans are fictional examples; images are illustrations from the MarocCraft Vision design kit, not product photographs.",
   "categories": [
-    {"name": "Poterie", "slug": "poterie", "icon": "pottery", "position": 1},
-    {"name": "Tapis", "slug": "tapis", "icon": "rug", "position": 2},
-    {"name": "Maroquinerie", "slug": "maroquinerie", "icon": "leather", "position": 3},
-    {"name": "Luminaires", "slug": "luminaires", "icon": "lantern", "position": 4},
-    {"name": "Bijoux", "slug": "bijoux", "icon": "jewelry", "position": 5},
-    {"name": "Vannerie", "slug": "vannerie", "icon": "basket", "position": 6}
+    {
+      "name": "Poterie",
+      "slug": "poterie",
+      "icon": "pottery",
+      "position": 1
+    },
+    {
+      "name": "Tapis",
+      "slug": "tapis",
+      "icon": "rug",
+      "position": 2
+    },
+    {
+      "name": "Maroquinerie",
+      "slug": "maroquinerie",
+      "icon": "leather",
+      "position": 3
+    },
+    {
+      "name": "Luminaires",
+      "slug": "luminaires",
+      "icon": "lantern",
+      "position": 4
+    },
+    {
+      "name": "Bijoux",
+      "slug": "bijoux",
+      "icon": "jewelry",
+      "position": 5
+    },
+    {
+      "name": "Vannerie",
+      "slug": "vannerie",
+      "icon": "basket",
+      "position": 6
+    }
   ],
   "artisans": [
-    {"key": "mohamed", "name": "Mohamed El Fassi", "craft": "Poterie traditionnelle", "city": "Fès", "years_experience": 22,
-     "photo": "artisan_mohamed.jpg", "is_verified": true, "is_featured": true, "rating": "4.9", "reviews_count": 56,
-     "biography": "Passionné par la céramique traditionnelle de Fès, Mohamed perpétue un savoir-faire transmis de génération en génération."},
-    {"key": "amina", "name": "Amina Berrada", "craft": "Tissage de tapis", "city": "Marrakech", "years_experience": 15,
-     "is_verified": true, "rating": "4.8", "reviews_count": 31,
-     "biography": "Amina tisse à la main des tapis amazighs aux motifs géométriques hérités des coopératives de l'Atlas."},
-    {"key": "youssef", "name": "Youssef Aït Omar", "craft": "Maroquinerie", "city": "Tétouan", "years_experience": 12,
-     "is_verified": true, "rating": "4.7", "reviews_count": 24,
-     "biography": "Maroquinier formé dans les ateliers de Tétouan, Youssef travaille un cuir tanné de façon traditionnelle."},
-    {"key": "fatima", "name": "Fatima Zahra Alaoui", "craft": "Dinanderie et luminaires", "city": "Marrakech", "years_experience": 18,
-     "is_verified": false, "rating": "4.6", "reviews_count": 17,
-     "biography": "Fatima Zahra cisèle le laiton et le cuivre pour créer des lanternes ajourées."},
-    {"key": "hassan", "name": "Hassan Idrissi", "craft": "Bijouterie berbère", "city": "Tiznit", "years_experience": 25,
-     "is_verified": true, "rating": "4.8", "reviews_count": 40,
-     "biography": "Héritier de la tradition orfèvre de Tiznit, Hassan façonne des bijoux en argent émaillé."}
+    {
+      "key": "mohamed",
+      "name": "Mohamed El Fassi",
+      "craft": "Poterie traditionnelle",
+      "city": "Fès",
+      "years_experience": 22,
+      "photo": "artisan_mohamed.jpg",
+      "is_verified": true,
+      "is_featured": true,
+      "rating": "4.9",
+      "reviews_count": 56,
+      "biography": "Passionné par la céramique traditionnelle de Fès, Mohamed perpétue un savoir-faire transmis de génération en génération."
+    },
+    {
+      "key": "amina",
+      "name": "Amina Berrada",
+      "craft": "Tissage de tapis",
+      "city": "Marrakech",
+      "years_experience": 15,
+      "is_verified": true,
+      "rating": "4.8",
+      "reviews_count": 31,
+      "biography": "Amina tisse à la main des tapis amazighs aux motifs géométriques hérités des coopératives de l'Atlas."
+    },
+    {
+      "key": "youssef",
+      "name": "Youssef Aït Omar",
+      "craft": "Maroquinerie",
+      "city": "Tétouan",
+      "years_experience": 12,
+      "is_verified": true,
+      "rating": "4.7",
+      "reviews_count": 24,
+      "biography": "Maroquinier formé dans les ateliers de Tétouan, Youssef travaille un cuir tanné de façon traditionnelle."
+    },
+    {
+      "key": "fatima",
+      "name": "Fatima Zahra Alaoui",
+      "craft": "Dinanderie et luminaires",
+      "city": "Marrakech",
+      "years_experience": 18,
+      "is_verified": false,
+      "rating": "4.6",
+      "reviews_count": 17,
+      "biography": "Fatima Zahra cisèle le laiton et le cuivre pour créer des lanternes ajourées."
+    },
+    {
+      "key": "hassan",
+      "name": "Hassan Idrissi",
+      "craft": "Bijouterie berbère",
+      "city": "Tiznit",
+      "years_experience": 25,
+      "is_verified": true,
+      "rating": "4.8",
+      "reviews_count": 40,
+      "biography": "Héritier de la tradition orfèvre de Tiznit, Hassan façonne des bijoux en argent émaillé."
+    }
   ],
   "products": [
-    {"name": "Tagine en céramique bleue", "category": "poterie", "artisan": "mohamed", "price": "320", "region": "Fès",
-     "materials": "Céramique émaillée", "tags": ["Fait main", "Céramique", "Pièce unique"], "featured": true,
-     "description": "Façonné et décoré à la main selon le savoir-faire traditionnel marocain. Chaque motif révèle une histoire unique.",
-     "images": ["tagine_bleu_a.jpg", "tagine_bleu_b.jpg"]},
-    {"name": "Assiette zellige bleue", "category": "poterie", "artisan": "mohamed", "price": "280", "region": "Fès",
-     "materials": "Céramique émaillée", "tags": ["Fait main", "Céramique"], "featured": false,
-     "description": "Assiette décorative peinte à la main, inspirée des motifs floraux et géométriques du zellige fassi.",
-     "images": ["assiette_zellige_a.jpg", "assiette_zellige_b.jpg"]},
-    {"name": "Vase en terre cuite", "category": "poterie", "artisan": "mohamed", "price": "450", "region": "Safi",
-     "materials": "Terre cuite", "tags": ["Fait main", "Terre cuite"], "featured": false,
-     "description": "Vase tourné à la main dans l'argile de Safi, finition naturelle.",
-     "images": ["vase_terre_cuite.jpg"]},
-    {"name": "Tagine en terre cuite", "category": "poterie", "artisan": "mohamed", "price": "240", "region": "Safi",
-     "materials": "Terre cuite", "tags": ["Fait main", "Culinaire"], "featured": false,
-     "description": "Tagine culinaire en terre cuite, idéal pour la cuisson lente traditionnelle.",
-     "images": ["tagine_terre_cuite.jpg"]},
-    {"name": "Jarre décorée", "category": "poterie", "artisan": "mohamed", "price": "380", "region": "Safi",
-     "materials": "Terre cuite peinte", "tags": ["Fait main", "Décoration"], "featured": false,
-     "description": "Jarre ronde décorée d'une rosace peinte et de frises géométriques.",
-     "images": ["jarre_decoree.jpg"]},
-    {"name": "Assiette rosace", "category": "poterie", "artisan": "mohamed", "price": "300", "region": "Fès",
-     "materials": "Céramique émaillée", "tags": ["Fait main", "Céramique"], "featured": false,
-     "description": "Assiette ornée d'une rosace à huit branches aux tons vert et or.",
-     "images": ["assiette_rosace.jpg"]},
-    {"name": "Tapis amazigh tissé main", "category": "tapis", "artisan": "amina", "price": "1200", "region": "Marrakech",
-     "materials": "Laine", "tags": ["Fait main", "Laine", "Amazigh"], "featured": true,
-     "description": "Tapis en laine aux motifs amazighs traditionnels, tissé sur métier vertical.",
-     "images": ["tapis_amazigh_a.jpg", "tapis_amazigh_b.jpg"]},
-    {"name": "Tapis berbère à losanges", "category": "tapis", "artisan": "amina", "price": "1500", "region": "Khénifra",
-     "materials": "Laine", "tags": ["Fait main", "Laine"], "featured": false,
-     "description": "Tapis berbère orné de losanges concentriques rouges et verts.",
-     "images": ["tapis_losanges.jpg"]},
-    {"name": "Sac en cuir artisanal", "category": "maroquinerie", "artisan": "youssef", "price": "460", "region": "Tétouan",
-     "materials": "Cuir de vachette", "tags": ["Fait main", "Cuir"], "featured": true,
-     "description": "Sac à main en cuir tanné, rabat ajouré d'une rosace géométrique.",
-     "images": ["sac_cuir_a.jpg", "sac_cuir_b.jpg"]},
-    {"name": "Cartable en cuir", "category": "maroquinerie", "artisan": "youssef", "price": "520", "region": "Fès",
-     "materials": "Cuir", "tags": ["Fait main", "Cuir"], "featured": false,
-     "description": "Cartable en cuir pleine fleur avec fermoir en laiton.",
-     "images": ["cartable_cuir.jpg"]},
-    {"name": "Lanterne en laiton", "category": "luminaires", "artisan": "fatima", "price": "650", "region": "Marrakech",
-     "materials": "Laiton, verre", "tags": ["Fait main", "Laiton"], "featured": true,
-     "description": "Lanterne hexagonale en laiton ciselé, vitres ambrées et motifs étoilés.",
-     "images": ["lanterne_laiton_a.jpg", "lanterne_laiton_b.jpg"]},
-    {"name": "Lanterne ajourée", "category": "luminaires", "artisan": "fatima", "price": "540", "region": "Marrakech",
-     "materials": "Laiton", "tags": ["Fait main", "Laiton"], "featured": false,
-     "description": "Lanterne suspendue ajourée projetant des motifs de lumière.",
-     "images": ["lanterne_ajouree.jpg"]},
-    {"name": "Collier berbère", "category": "bijoux", "artisan": "hassan", "price": "890", "region": "Tiznit",
-     "materials": "Argent, laiton", "tags": ["Fait main", "Argent"], "featured": false,
-     "description": "Collier berbère orné d'un médaillon et de perles métalliques.",
-     "images": ["collier_berbere.jpg"]},
-    {"name": "Boucles d'oreilles émaillées", "category": "bijoux", "artisan": "hassan", "price": "420", "region": "Tiznit",
-     "materials": "Argent émaillé", "tags": ["Fait main", "Émail"], "featured": false,
-     "description": "Boucles d'oreilles en argent émaillé vert, technique traditionnelle de Tiznit.",
-     "images": ["boucles_emaillees.jpg"]},
-    {"name": "Panier tressé", "category": "vannerie", "artisan": null, "price": "180", "region": "Essaouira",
-     "materials": "Palmier doum", "tags": ["Fait main", "Fibres naturelles"], "featured": false,
-     "description": "Panier tressé à la main en feuilles de palmier doum.",
-     "images": ["panier_tresse.jpg"]}
+    {
+      "name": "Tagine en céramique bleue",
+      "category": "poterie",
+      "artisan": "mohamed",
+      "price": "320",
+      "region": "Fès",
+      "materials": "Céramique émaillée",
+      "tags": [
+        "Fait main",
+        "Céramique",
+        "Pièce unique"
+      ],
+      "featured": true,
+      "description": "Façonné et décoré à la main selon le savoir-faire traditionnel marocain. Chaque motif révèle une histoire unique.",
+      "images": [
+        "tagine_bleu_a.jpg",
+        "tagine_bleu_b.jpg"
+      ],
+      "subcategory": "tagine",
+      "brand": "Atelier El Fassi"
+    },
+    {
+      "name": "Assiette zellige bleue",
+      "category": "poterie",
+      "artisan": "mohamed",
+      "price": "280",
+      "region": "Fès",
+      "materials": "Céramique émaillée",
+      "tags": [
+        "Fait main",
+        "Céramique"
+      ],
+      "featured": false,
+      "description": "Assiette décorative peinte à la main, inspirée des motifs floraux et géométriques du zellige fassi.",
+      "images": [
+        "assiette_zellige_a.jpg",
+        "assiette_zellige_b.jpg"
+      ],
+      "subcategory": "assiette",
+      "brand": "Atelier El Fassi"
+    },
+    {
+      "name": "Vase en terre cuite",
+      "category": "poterie",
+      "artisan": "mohamed",
+      "price": "450",
+      "region": "Safi",
+      "materials": "Terre cuite",
+      "tags": [
+        "Fait main",
+        "Terre cuite"
+      ],
+      "featured": false,
+      "description": "Vase tourné à la main dans l'argile de Safi, finition naturelle.",
+      "images": [
+        "vase_terre_cuite.jpg"
+      ],
+      "subcategory": "vase",
+      "brand": "Atelier El Fassi"
+    },
+    {
+      "name": "Tagine en terre cuite",
+      "category": "poterie",
+      "artisan": "mohamed",
+      "price": "240",
+      "region": "Safi",
+      "materials": "Terre cuite",
+      "tags": [
+        "Fait main",
+        "Culinaire"
+      ],
+      "featured": false,
+      "description": "Tagine culinaire en terre cuite, idéal pour la cuisson lente traditionnelle.",
+      "images": [
+        "tagine_terre_cuite.jpg"
+      ],
+      "subcategory": "tagine",
+      "brand": "Atelier El Fassi"
+    },
+    {
+      "name": "Jarre décorée",
+      "category": "poterie",
+      "artisan": "mohamed",
+      "price": "380",
+      "region": "Safi",
+      "materials": "Terre cuite peinte",
+      "tags": [
+        "Fait main",
+        "Décoration"
+      ],
+      "featured": false,
+      "description": "Jarre ronde décorée d'une rosace peinte et de frises géométriques.",
+      "images": [
+        "jarre_decoree.jpg"
+      ],
+      "subcategory": "jarre",
+      "brand": "Atelier El Fassi"
+    },
+    {
+      "name": "Assiette rosace",
+      "category": "poterie",
+      "artisan": "mohamed",
+      "price": "300",
+      "region": "Fès",
+      "materials": "Céramique émaillée",
+      "tags": [
+        "Fait main",
+        "Céramique"
+      ],
+      "featured": false,
+      "description": "Assiette ornée d'une rosace à huit branches aux tons vert et or.",
+      "images": [
+        "assiette_rosace.jpg"
+      ],
+      "subcategory": "assiette",
+      "brand": "Atelier El Fassi"
+    },
+    {
+      "name": "Tapis amazigh tissé main",
+      "category": "tapis",
+      "artisan": "amina",
+      "price": "1200",
+      "region": "Marrakech",
+      "materials": "Laine",
+      "tags": [
+        "Fait main",
+        "Laine",
+        "Amazigh"
+      ],
+      "featured": true,
+      "description": "Tapis en laine aux motifs amazighs traditionnels, tissé sur métier vertical.",
+      "images": [
+        "tapis_amazigh_a.jpg",
+        "tapis_amazigh_b.jpg"
+      ],
+      "subcategory": "tapis",
+      "brand": "Coopérative Berrada"
+    },
+    {
+      "name": "Tapis berbère à losanges",
+      "category": "tapis",
+      "artisan": "amina",
+      "price": "1500",
+      "region": "Khénifra",
+      "materials": "Laine",
+      "tags": [
+        "Fait main",
+        "Laine"
+      ],
+      "featured": false,
+      "description": "Tapis berbère orné de losanges concentriques rouges et verts.",
+      "images": [
+        "tapis_losanges.jpg"
+      ],
+      "subcategory": "tapis",
+      "brand": "Coopérative Berrada"
+    },
+    {
+      "name": "Sac en cuir artisanal",
+      "category": "maroquinerie",
+      "artisan": "youssef",
+      "price": "460",
+      "region": "Tétouan",
+      "materials": "Cuir de vachette",
+      "tags": [
+        "Fait main",
+        "Cuir"
+      ],
+      "featured": true,
+      "description": "Sac à main en cuir tanné, rabat ajouré d'une rosace géométrique.",
+      "images": [
+        "sac_cuir_a.jpg",
+        "sac_cuir_b.jpg"
+      ],
+      "subcategory": "sac à main",
+      "brand": "Atelier Aït Omar"
+    },
+    {
+      "name": "Cartable en cuir",
+      "category": "maroquinerie",
+      "artisan": "youssef",
+      "price": "520",
+      "region": "Fès",
+      "materials": "Cuir",
+      "tags": [
+        "Fait main",
+        "Cuir"
+      ],
+      "featured": false,
+      "description": "Cartable en cuir pleine fleur avec fermoir en laiton.",
+      "images": [
+        "cartable_cuir.jpg"
+      ],
+      "subcategory": "cartable",
+      "brand": "Atelier Aït Omar"
+    },
+    {
+      "name": "Lanterne en laiton",
+      "category": "luminaires",
+      "artisan": "fatima",
+      "price": "650",
+      "region": "Marrakech",
+      "materials": "Laiton, verre",
+      "tags": [
+        "Fait main",
+        "Laiton"
+      ],
+      "featured": true,
+      "description": "Lanterne hexagonale en laiton ciselé, vitres ambrées et motifs étoilés.",
+      "images": [
+        "lanterne_laiton_a.jpg",
+        "lanterne_laiton_b.jpg"
+      ],
+      "subcategory": "lanterne",
+      "brand": "Dinanderie Alaoui"
+    },
+    {
+      "name": "Lanterne ajourée",
+      "category": "luminaires",
+      "artisan": "fatima",
+      "price": "540",
+      "region": "Marrakech",
+      "materials": "Laiton",
+      "tags": [
+        "Fait main",
+        "Laiton"
+      ],
+      "featured": false,
+      "description": "Lanterne suspendue ajourée projetant des motifs de lumière.",
+      "images": [
+        "lanterne_ajouree.jpg"
+      ],
+      "subcategory": "lanterne",
+      "brand": "Dinanderie Alaoui"
+    },
+    {
+      "name": "Collier berbère",
+      "category": "bijoux",
+      "artisan": "hassan",
+      "price": "890",
+      "region": "Tiznit",
+      "materials": "Argent, laiton",
+      "tags": [
+        "Fait main",
+        "Argent"
+      ],
+      "featured": false,
+      "description": "Collier berbère orné d'un médaillon et de perles métalliques.",
+      "images": [
+        "collier_berbere.jpg"
+      ],
+      "subcategory": "collier",
+      "brand": "Orfèvrerie Idrissi"
+    },
+    {
+      "name": "Boucles d'oreilles émaillées",
+      "category": "bijoux",
+      "artisan": "hassan",
+      "price": "420",
+      "region": "Tiznit",
+      "materials": "Argent émaillé",
+      "tags": [
+        "Fait main",
+        "Émail"
+      ],
+      "featured": false,
+      "description": "Boucles d'oreilles en argent émaillé vert, technique traditionnelle de Tiznit.",
+      "images": [
+        "boucles_emaillees.jpg"
+      ],
+      "subcategory": "boucles d'oreilles",
+      "brand": "Orfèvrerie Idrissi"
+    },
+    {
+      "name": "Panier tressé",
+      "category": "vannerie",
+      "artisan": null,
+      "price": "180",
+      "region": "Essaouira",
+      "materials": "Palmier doum",
+      "tags": [
+        "Fait main",
+        "Fibres naturelles"
+      ],
+      "featured": false,
+      "description": "Panier tressé à la main en feuilles de palmier doum.",
+      "images": [
+        "panier_tresse.jpg"
+      ],
+      "subcategory": "panier",
+      "brand": "Coopérative Doum Essaouira"
+    }
   ]
 }
